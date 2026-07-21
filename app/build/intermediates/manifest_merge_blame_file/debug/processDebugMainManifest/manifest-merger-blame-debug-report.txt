@@ -1,0 +1,211 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.fathy.appblocker"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Needed to query the list of installed apps (Android 11+) -->
+12    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+12-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:6:5-7:53
+12-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:6:22-74
+13
+14    <!-- Needed to draw the blocking overlay on top of other apps -->
+15    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+15-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:10:5-78
+15-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:10:22-75
+16
+17    <!--
+18         Needed to find out which app is in the foreground and for how long.
+19         Not a "Restricted Setting" on Android 13+, unlike Accessibility Service,
+20         so sideloaded installs (sent via APK to friends) don't get blocked.
+21    -->
+22    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+22-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:15:5-16:47
+22-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:15:22-75
+23    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+23-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:18:5-77
+23-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:18:22-74
+24    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+24-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:19:5-77
+24-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:19:22-74
+25    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+25-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:20:5-89
+25-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:20:22-86
+26    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+26-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:21:5-81
+26-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:21:22-78
+27
+28    <permission
+28-->[androidx.core:core:1.13.1] E:\.gradle\caches\9.0.0\transforms\327a2fc4a25ca16314b331c5cade2706\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+29        android:name="com.fathy.appblocker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+29-->[androidx.core:core:1.13.1] E:\.gradle\caches\9.0.0\transforms\327a2fc4a25ca16314b331c5cade2706\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+30        android:protectionLevel="signature" />
+30-->[androidx.core:core:1.13.1] E:\.gradle\caches\9.0.0\transforms\327a2fc4a25ca16314b331c5cade2706\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+31
+32    <uses-permission android:name="com.fathy.appblocker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+32-->[androidx.core:core:1.13.1] E:\.gradle\caches\9.0.0\transforms\327a2fc4a25ca16314b331c5cade2706\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+32-->[androidx.core:core:1.13.1] E:\.gradle\caches\9.0.0\transforms\327a2fc4a25ca16314b331c5cade2706\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+33
+34    <application
+34-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:23:5-62:19
+35        android:name="com.fathy.appblocker.AppBlockerApplication"
+35-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:24:9-46
+36        android:allowBackup="true"
+36-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:25:9-35
+37        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+37-->[androidx.core:core:1.13.1] E:\.gradle\caches\9.0.0\transforms\327a2fc4a25ca16314b331c5cade2706\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+38        android:debuggable="true"
+39        android:extractNativeLibs="false"
+40        android:icon="@mipmap/ic_launcher"
+40-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:26:9-43
+41        android:label="App Blocker"
+41-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:28:9-36
+42        android:roundIcon="@mipmap/ic_launcher_round"
+42-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:27:9-54
+43        android:supportsRtl="true"
+43-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:29:9-35
+44        android:theme="@style/Theme.AppBlocker" >
+44-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:30:9-48
+45        <activity
+45-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:32:9-40:20
+46            android:name="com.fathy.appblocker.ui.MainActivity"
+46-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:33:13-44
+47            android:exported="true"
+47-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:34:13-36
+48            android:label="App Blocker" >
+48-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:35:13-40
+49            <intent-filter>
+49-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:36:13-39:29
+50                <action android:name="android.intent.action.MAIN" />
+50-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:37:17-69
+50-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:37:25-66
+51
+52                <category android:name="android.intent.category.LAUNCHER" />
+52-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:38:17-77
+52-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:38:27-74
+53            </intent-filter>
+54        </activity>
+55
+56        <!--
+57             The core of the app: polls the foreground app via UsageStatsManager
+58             and enforces the daily limits. Runs as a foreground service since
+59             UsageStatsManager has no instant "app changed" callback.
+60        -->
+61        <service
+61-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:45:9-52:19
+62            android:name="com.fathy.appblocker.service.UsageMonitorService"
+62-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:46:13-56
+63            android:exported="false"
+63-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:47:13-37
+64            android:foregroundServiceType="specialUse" >
+64-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:48:13-55
+65            <property
+65-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:49:13-51:89
+66                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+66-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:50:17-76
+67                android:value="Enforces user-defined daily time limits on other apps" />
+67-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:51:17-86
+68        </service>
+69
+70        <receiver
+70-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:54:9-60:20
+71            android:name="com.fathy.appblocker.service.BootReceiver"
+71-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:55:13-49
+72            android:exported="false" >
+72-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:56:13-37
+73            <intent-filter>
+73-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:57:13-59:29
+74                <action android:name="android.intent.action.BOOT_COMPLETED" />
+74-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:58:17-79
+74-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:58:25-76
+75            </intent-filter>
+76        </receiver>
+77
+78        <activity
+78-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:23:9-25:39
+79            android:name="androidx.compose.ui.tooling.PreviewActivity"
+79-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:24:13-71
+80            android:exported="true" />
+80-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:25:13-36
+81
+82        <provider
+82-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+83            android:name="androidx.startup.InitializationProvider"
+83-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:25:13-67
+84            android:authorities="com.fathy.appblocker.androidx-startup"
+84-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:26:13-68
+85            android:exported="false" >
+85-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:27:13-37
+86            <meta-data
+86-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+87                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+87-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
+88                android:value="androidx.startup" />
+88-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
+89            <meta-data
+89-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:29:13-31:52
+90                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+90-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:30:17-78
+91                android:value="androidx.startup" />
+91-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:31:17-49
+92            <meta-data
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+93                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+94                android:value="androidx.startup" />
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+95        </provider>
+96
+97        <service
+97-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+98            android:name="androidx.room.MultiInstanceInvalidationService"
+98-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+99            android:directBootAware="true"
+99-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+100            android:exported="false" />
+100-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+101
+102        <receiver
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+103            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+104            android:directBootAware="false"
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+105            android:enabled="true"
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+106            android:exported="true"
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+107            android:permission="android.permission.DUMP" >
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+109                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+110            </intent-filter>
+111            <intent-filter>
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+112                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+113            </intent-filter>
+114            <intent-filter>
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+115                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+116            </intent-filter>
+117            <intent-filter>
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+118                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+119            </intent-filter>
+120        </receiver>
+121    </application>
+122
+123</manifest>

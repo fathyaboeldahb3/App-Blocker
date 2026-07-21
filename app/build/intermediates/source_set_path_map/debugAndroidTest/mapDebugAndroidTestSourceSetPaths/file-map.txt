@@ -1,0 +1,4 @@
+com.fathy.appblocker.test.app-androidTest-0 C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\build\generated\res\resValues\androidTest\debug
+com.fathy.appblocker.test.app-mergeDebugAndroidTestResources-1 C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.fathy.appblocker.test.app-mergeDebugAndroidTestResources-2 C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.fathy.appblocker.test.app-debugAndroidTest-3 C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources
