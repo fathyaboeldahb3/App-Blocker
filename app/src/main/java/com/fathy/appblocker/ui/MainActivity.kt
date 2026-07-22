@@ -19,12 +19,15 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import com.fathy.appblocker.billing.BillingManager
 import com.fathy.appblocker.service.UsageMonitorService
 import com.fathy.appblocker.ui.screens.HomeScreen
 import com.fathy.appblocker.ui.screens.OnboardingScreen
 import com.fathy.appblocker.ui.screens.ProfileScreen
 import com.fathy.appblocker.ui.viewmodel.HomeViewModel
 import com.fathy.appblocker.utils.PermissionHelper
+import kotlinx.coroutines.launch
 
 private sealed class Screen {
     data object Home : Screen()
@@ -34,9 +37,20 @@ private sealed class Screen {
 class MainActivity : ComponentActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
+    private lateinit var billingManager: BillingManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        billingManager = BillingManager(this)
+        
+        // Sync real billing state to ViewModel
+        lifecycleScope.launch {
+            billingManager.isPremium.collect {
+                if (it) viewModel.setPremium(true)
+            }
+        }
+
         setContent {
             val isDarkMode by viewModel.isDarkModeEnabled.collectAsStateWithLifecycle()
             val onboardingCompleted by viewModel.isOnboardingCompleted.collectAsStateWithLifecycle()
@@ -100,6 +114,8 @@ class MainActivity : ComponentActivity() {
                                 val blockedApps by viewModel.blockedApps.collectAsStateWithLifecycle()
                                 val installedApps by viewModel.installedApps.collectAsStateWithLifecycle()
                                 val focusEnd by viewModel.focusSessionEnd.collectAsStateWithLifecycle()
+                                val isPremium by viewModel.isPremium.collectAsStateWithLifecycle()
+                                val focusSelectedPackages by viewModel.focusSelectedPackages.collectAsStateWithLifecycle()
 
                                 HomeScreen(
                                     blockedApps = blockedApps,
@@ -107,6 +123,8 @@ class MainActivity : ComponentActivity() {
                                     isUsageAccessEnabled = usageAccessEnabled,
                                     isOverlayEnabled = overlayEnabled,
                                     focusEnd = focusEnd,
+                                    isPremium = isPremium,
+                                    focusSelectedPackages = focusSelectedPackages,
                                     onRequestUsageAccessPermission = {
                                         startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                                     },
@@ -123,16 +141,23 @@ class MainActivity : ComponentActivity() {
                                     onRemoveLimit = viewModel::removeLimit,
                                     onToggleEnabled = viewModel::setEnabled,
                                     onStartFocus = viewModel::startFocusSession,
-                                    onStopFocus = viewModel::stopFocusSession
+                                    onStopFocus = viewModel::stopFocusSession,
+                                    onToggleFocusSelection = viewModel::toggleFocusAppSelection
                                 )
                             }
 
                             is Screen.Profile -> {
                                 val usageDaysCount by viewModel.usageDaysCount.collectAsStateWithLifecycle()
+                                val isPremium by viewModel.isPremium.collectAsStateWithLifecycle()
                                 ProfileScreen(
                                     usageDaysCount = usageDaysCount,
                                     isDarkModeEnabled = isDarkMode,
+                                    isPremium = isPremium,
                                     onDarkModeChanged = viewModel::setDarkMode,
+                                    onPremiumChanged = {
+                                        if (it) billingManager.launchPurchaseFlow(this@MainActivity)
+                                        else viewModel.setPremium(false)
+                                    },
                                     onBack = { screen = Screen.Home }
                                 )
                             }

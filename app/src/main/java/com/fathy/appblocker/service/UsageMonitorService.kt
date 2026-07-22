@@ -162,9 +162,12 @@ class UsageMonitorService : Service() {
         // Check Focus Session
         val focusEnd = settingsRepository.focusSessionEndTimestamp.first()
         if (System.currentTimeMillis() < focusEnd) {
-            val record = repository.getFreshRecord(newPackage)
-            if (record != null && record.isEnabled) {
-                showBlockOverlay(record)
+            val selected = settingsRepository.focusSelectedPackages.first()
+            if (newPackage in selected) {
+                // For Focus Mode, we block even if there is no Room record
+                val record = repository.getFreshRecord(newPackage)
+                val label = record?.appLabel ?: getAppLabel(newPackage)
+                showBlockOverlay(label)
                 return
             }
         }
@@ -208,8 +211,12 @@ class UsageMonitorService : Service() {
     }
 
     private suspend fun showBlockOverlay(app: BlockedApp) {
+        showBlockOverlay(app.appLabel)
+    }
+
+    private suspend fun showBlockOverlay(label: String) {
         withContext(Dispatchers.Main) {
-            overlayManager.show(app.appLabel) {
+            overlayManager.show(label) {
                 // No Accessibility Service anymore, so we can't call
                 // performGlobalAction(HOME). Launch the Home screen via intent instead.
                 val homeIntent = Intent(Intent.ACTION_MAIN).apply {
@@ -218,6 +225,16 @@ class UsageMonitorService : Service() {
                 }
                 startActivity(homeIntent)
             }
+        }
+    }
+
+    private fun getAppLabel(packageName: String): String {
+        return try {
+            val pm = packageManager
+            val info = pm.getApplicationInfo(packageName, 0)
+            pm.getApplicationLabel(info).toString()
+        } catch (e: Exception) {
+            packageName.split(".").last()
         }
     }
 

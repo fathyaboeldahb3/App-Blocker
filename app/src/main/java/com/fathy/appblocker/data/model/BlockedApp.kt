@@ -47,9 +47,8 @@ data class BlockedApp(
     /**
      * True if the user is currently allowed to edit or delete this limit.
      * Free-mode (isLocked = false) apps are always editable. 
-     * Accumulative-mode (resetDaily = false) apps are also always editable.
      * Locked apps are only editable if they haven't already been edited today.
      */
     val isEditableToday: Boolean
-        get() = !resetDaily || !isLocked || lastEditEpochDay != LocalDate.now(ZoneId.systemDefault()).toEpochDay()
+        get() = !isLocked || lastEditEpochDay != LocalDate.now(ZoneId.systemDefault()).toEpochDay()
 }

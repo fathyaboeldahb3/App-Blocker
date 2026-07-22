@@ -12,7 +12,9 @@ I’m excited to share my latest project: **App Blocker 2.0**. Unlike standard a
 
 ### Key Features:
 *   🔒 **Commitment Mode**: Administrative controls (delete/disable) are hidden once a limit is set, preventing impulsive bypassing.
-*   🎯 **Focus Sessions**: A deep-work mode that instantly blocks all distractions for a set duration (30, 60, or 120 minutes).
+*   💎 **Premium Tier**: Includes unlimited app limits and custom focus session durations.
+*   🎯 **Universal Focus Sessions**: A deep-work mode that instantly blocks any app on your phone (up to 3 for free users). Select distractions on-the-fly without setting daily limits.
+*   💳 **Official Google Play Billing**: Integration with the official Android Billing Library for secure, safe, and professional Premium upgrades.
 *   📊 **Precise Tracking**: Real-time monitoring using the `UsageStatsManager` API for millisecond-perfect usage data.
 *   ♻️ **Accumulative Mode**: Choose between daily resets or carry-over timers for long-term goal management.
 *   🎨 **Modern UI**: Built entirely with **Jetpack Compose** following Material 3 design principles, featuring dynamic progress bars and app icon integration via Coil.
@@ -66,6 +68,9 @@ Handles the display of a "Block Screen" using the `SYSTEM_ALERT_WINDOW` permissi
 
 #### **Commitment Logic**
 A custom validation layer that checks `isEditableToday`. If a limit is "Locked" and has been modified today, the UI dynamically hides administrative buttons (Delete, Toggle) to prevent the user from disabling the block.
+
+#### **BillingManager**
+The bridge between the app and the Google Play Store. It uses the `com.android.billingclient:billing` library to handle product discovery, purchase flows, and entitlement verification. This ensures compliance with Google Play policies and enables real payment methods.
 
 ### 5. Permissions
 *   **Usage Access (`PACKAGE_USAGE_STATS`)**: Required to detect which app is currently in the foreground.

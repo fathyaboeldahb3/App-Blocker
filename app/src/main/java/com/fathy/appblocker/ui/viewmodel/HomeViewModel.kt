@@ -40,6 +40,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val focusSessionEnd: StateFlow<Long> = settingsRepository.focusSessionEndTimestamp
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0L)
 
+    val isPremium: StateFlow<Boolean> = settingsRepository.isPremium
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
+    val focusSelectedPackages: StateFlow<Set<String>> = settingsRepository.focusSelectedPackages
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
     init {
         viewModelScope.launch {
             repository.observeAll().collect { _blockedApps.value = it }
@@ -49,6 +55,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     /** [isLocked] = true means this limit can only be edited/deleted once per day. */
     fun saveLimit(packageName: String, label: String, minutes: Int, isLocked: Boolean, resetDaily: Boolean = true) {
+        if (!isPremium.value && _blockedApps.value.size >= 3 && _blockedApps.value.none { it.packageName == packageName }) {
+            // Free limit reached
+            return
+        }
         viewModelScope.launch {
             repository.addOrUpdateApp(packageName, label, minutes, isLocked, resetDaily)
         }
@@ -68,14 +78,33 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { settingsRepository.setDarkModeEnabled(enabled) }
     }
 
+    fun setPremium(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setPremium(enabled) }
+    }
+
     fun completeOnboarding() {
         viewModelScope.launch { settingsRepository.setOnboardingCompleted(true) }
     }
 
     fun startFocusSession(minutes: Int) {
         viewModelScope.launch {
-            val end = System.currentTimeMillis() + (minutes * 60_000L)
+            val clampedMinutes = minutes.coerceAtMost(120)
+            val end = System.currentTimeMillis() + (clampedMinutes * 60_000L)
             settingsRepository.setFocusSessionEnd(end)
+        }
+    }
+
+    fun toggleFocusAppSelection(packageName: String) {
+        val current = focusSelectedPackages.value.toMutableSet()
+        if (current.contains(packageName)) {
+            current.remove(packageName)
+        } else {
+            if (current.size < 3) {
+                current.add(packageName)
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.setFocusSelectedPackages(current)
         }
     }
 

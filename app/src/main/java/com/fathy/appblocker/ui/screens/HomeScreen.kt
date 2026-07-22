@@ -1,9 +1,11 @@
 package com.fathy.appblocker.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -32,6 +34,8 @@ fun HomeScreen(
     isUsageAccessEnabled: Boolean,
     isOverlayEnabled: Boolean,
     focusEnd: Long,
+    isPremium: Boolean,
+    focusSelectedPackages: Set<String>,
     onRequestUsageAccessPermission: () -> Unit,
     onRequestOverlayPermission: () -> Unit,
     onOpenProfile: () -> Unit,
@@ -39,7 +43,8 @@ fun HomeScreen(
     onRemoveLimit: (BlockedApp) -> Unit,
     onToggleEnabled: (BlockedApp, Boolean) -> Unit,
     onStartFocus: (Int) -> Unit,
-    onStopFocus: () -> Unit
+    onStopFocus: () -> Unit,
+    onToggleFocusSelection: (String) -> Unit
 ) {
     // null = sheet closed. Non-null "editingApp" inside = editing that app;
     // "editingApp = NEW_APP_MARKER" convention handled via separate flag below.
@@ -86,9 +91,28 @@ fun HomeScreen(
             
             FocusModeCard(
                 focusEnd = focusEnd,
+                isPremium = isPremium,
+                blockedApps = blockedApps,
+                selectedPackages = focusSelectedPackages,
+                installedApps = installedApps,
                 onStart = onStartFocus,
-                onStop = onStopFocus
+                onStop = onStopFocus,
+                onToggleSelection = onToggleFocusSelection
             )
+
+            if (!isPremium && blockedApps.size >= 3) {
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+                ) {
+                    Text(
+                        "You reached the 3-app limit. Upgrade to Premium for more!",
+                        modifier = Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
 
             if (blockedApps.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -140,10 +164,16 @@ fun HomeScreen(
 @Composable
 private fun FocusModeCard(
     focusEnd: Long,
+    isPremium: Boolean,
+    blockedApps: List<BlockedApp>,
+    selectedPackages: Set<String>,
+    installedApps: List<InstalledApp>,
     onStart: (Int) -> Unit,
-    onStop: () -> Unit
+    onStop: () -> Unit,
+    onToggleSelection: (String) -> Unit
 ) {
     val now = remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val context = LocalContext.current
     
     LaunchedEffect(Unit) {
         while (true) {
@@ -167,7 +197,7 @@ private fun FocusModeCard(
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    if (isFocusing) Icons.Default.Lock else Icons.Default.Person, 
+                    if (isFocusing) Icons.Default.Lock else Icons.Default.Lock, 
                     contentDescription = null
                 )
                 Spacer(Modifier.width(8.dp))
@@ -181,7 +211,7 @@ private fun FocusModeCard(
                 val mm = remaining / 60
                 val ss = remaining % 60
                 Text(
-                    "Blocking all apps for ${String.format("%02d:%02d", mm, ss)}",
+                    "Blocking ${selectedPackages.size} apps for ${String.format("%02d:%02d", mm, ss)}",
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Spacer(Modifier.height(8.dp))
@@ -191,20 +221,192 @@ private fun FocusModeCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
-                Text("Lock all limited apps immediately for a deep work session.")
+                Text("Lock up to 3 limited apps immediately for a deep work session.")
+                
+                if (blockedApps.isNotEmpty() || selectedPackages.isNotEmpty()) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "Apps to block (${selectedPackages.size}/3):", 
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                    Row(
+                        Modifier.padding(vertical = 4.dp).horizontalScroll(rememberScrollState()),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // Combined list of all apps we want to show as chips
+                        // 1. Show all currently selected packages first
+                        selectedPackages.forEach { pkg ->
+                            val installedApp = installedApps.find { it.packageName == pkg }
+                            FilterChip(
+                                selected = true,
+                                onClick = { onToggleSelection(pkg) },
+                                label = { Text(installedApp?.label ?: pkg.split(".").last()) },
+                                leadingIcon = {
+                                    AsyncImage(
+                                        model = installedApp?.icon ?: context.packageManager.getApplicationIcon(pkg),
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp).clip(CircleShape)
+                                    )
+                                },
+                                modifier = Modifier.padding(end = 4.dp)
+                            )
+                        }
+                        
+                        // 2. Show apps from daily list that are NOT selected
+                        blockedApps.filter { !selectedPackages.contains(it.packageName) }.forEach { app ->
+                            FilterChip(
+                                selected = false,
+                                onClick = { onToggleSelection(app.packageName) },
+                                label = { Text(app.appLabel) },
+                                leadingIcon = {
+                                    AsyncImage(
+                                        model = context.packageManager.getApplicationIcon(app.packageName),
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp).clip(CircleShape)
+                                    )
+                                },
+                                modifier = Modifier.padding(end = 4.dp),
+                                enabled = selectedPackages.size < 3
+                            )
+                        }
+
+                        // Add Button for picking ANY app
+                        var showPicker by remember { mutableStateOf(false) }
+                        AssistChip(
+                            onClick = { showPicker = true },
+                            enabled = selectedPackages.size < 3,
+                            label = { Text("Add App") },
+                            leadingIcon = { Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp)) }
+                        )
+
+                        if (showPicker) {
+                            AppPickerDialog(
+                                installedApps = installedApps,
+                                onDismiss = { showPicker = false },
+                                onSelect = { pkg ->
+                                    if (!selectedPackages.contains(pkg)) {
+                                        onToggleSelection(pkg)
+                                    }
+                                    showPicker = false
+                                }
+                            )
+                        }
+                    }
+                }
+                
                 Spacer(Modifier.height(12.dp))
                 Row {
                     listOf(30, 60, 120).forEach { mins ->
                         AssistChip(
                             onClick = { onStart(mins) },
                             label = { Text("${mins}m") },
-                            modifier = Modifier.padding(end = 8.dp)
+                            modifier = Modifier.padding(end = 8.dp),
+                            enabled = selectedPackages.isNotEmpty()
                         )
+                    }
+                    // Premium Custom Time
+                    var showCustomDialog by remember { mutableStateOf(false) }
+                    AssistChip(
+                        onClick = { showCustomDialog = true },
+                        enabled = selectedPackages.isNotEmpty(),
+                        label = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("Custom")
+                                if (!isPremium) {
+                                    Spacer(Modifier.width(4.dp))
+                                    Icon(Icons.Default.Lock, null, modifier = Modifier.size(12.dp))
+                                }
+                            }
+                        }
+                    )
+                    
+                    if (showCustomDialog) {
+                        if (isPremium) {
+                            var customMins by remember { mutableStateOf("") }
+                            AlertDialog(
+                                onDismissRequest = { showCustomDialog = false },
+                                title = { Text("Custom Focus Duration") },
+                                text = {
+                                    Column {
+                                        Text("Max 120 minutes", style = MaterialTheme.typography.bodySmall)
+                                        OutlinedTextField(
+                                            value = customMins,
+                                            onValueChange = { customMins = it.filter { c -> c.isDigit() } },
+                                            label = { Text("Minutes") }
+                                        )
+                                    }
+                                },
+                                confirmButton = {
+                                    TextButton(onClick = {
+                                        val mins = customMins.toIntOrNull() ?: 0
+                                        onStart(mins.coerceAtMost(120))
+                                        showCustomDialog = false
+                                    }) { Text("Start") }
+                                }
+                            )
+                        } else {
+                            AlertDialog(
+                                onDismissRequest = { showCustomDialog = false },
+                                title = { Text("Premium Feature") },
+                                text = { Text("Custom focus durations are only available for Premium members.") },
+                                confirmButton = {
+                                    TextButton(onClick = { showCustomDialog = false }) { Text("OK") }
+                                }
+                            )
+                        }
                     }
                 }
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppPickerDialog(
+    installedApps: List<InstalledApp>,
+    onDismiss: () -> Unit,
+    onSelect: (String) -> Unit
+) {
+    var searchQuery by remember { mutableStateOf("") }
+    val filteredApps = remember(searchQuery, installedApps) {
+        installedApps.filter { it.label.contains(searchQuery, ignoreCase = true) }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Add App to Focus") },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    label = { Text("Search apps") },
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    singleLine = true
+                )
+                LazyColumn(Modifier.heightIn(max = 400.dp)) {
+                    items(filteredApps) { app ->
+                        ListItem(
+                            headlineContent = { Text(app.label) },
+                            leadingContent = {
+                                AsyncImage(
+                                    model = app.icon,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(32.dp)
+                                )
+                            },
+                            modifier = Modifier.clickable { onSelect(app.packageName) }
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        }
+    )
 }
 
 @Composable
@@ -325,6 +527,8 @@ private fun AddAppLimitSheet(
     var minutesText by remember { mutableStateOf(editingApp?.dailyLimitMinutes?.toString() ?: "120") }
     var isLocked by remember { mutableStateOf(editingApp?.isLocked ?: true) }
     var resetDaily by remember { mutableStateOf(editingApp?.resetDaily ?: true) }
+    
+    val isEditable = editingApp?.isEditableToday ?: true
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -336,6 +540,14 @@ private fun AddAppLimitSheet(
                 if (editingApp == null) "Add a time limit" else "Edit time limit",
                 style = MaterialTheme.typography.titleLarge
             )
+            if (!isEditable) {
+                Text(
+                    "Locked until tomorrow",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold
+                )
+            }
             Spacer(Modifier.height(12.dp))
 
             if (selectedApp == null) {
@@ -370,7 +582,8 @@ private fun AddAppLimitSheet(
                     value = minutesText,
                     onValueChange = { minutesText = it.filter { c -> c.isDigit() } },
                     label = { Text("Daily limit (minutes)") },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = isEditable
                 )
                 Spacer(Modifier.height(16.dp))
 
@@ -386,7 +599,7 @@ private fun AddAppLimitSheet(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(checked = isLocked, onCheckedChange = { isLocked = it })
+                    Switch(checked = isLocked, onCheckedChange = { isLocked = it }, enabled = isEditable)
                 }
 
                 Spacer(Modifier.height(12.dp))
@@ -402,7 +615,7 @@ private fun AddAppLimitSheet(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(checked = resetDaily, onCheckedChange = { resetDaily = it })
+                    Switch(checked = resetDaily, onCheckedChange = { resetDaily = it }, enabled = isEditable)
                 }
 
                 Spacer(Modifier.height(16.dp))
@@ -413,7 +626,8 @@ private fun AddAppLimitSheet(
                             onConfirm(selectedApp!!.packageName, selectedApp!!.label, minutes, isLocked, resetDaily)
                         }
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = isEditable
                 ) {
                     Text("Save limit")
                 }
