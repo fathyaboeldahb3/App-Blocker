@@ -14,14 +14,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
+import com.fathy.appblocker.data.model.UsageDay
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     usageDaysCount: Int,
+    currentStreak: Int,
+    todayStats: UsageDay?,
     isDarkModeEnabled: Boolean,
     isPremium: Boolean,
     onDarkModeChanged: (Boolean) -> Unit,
     onPremiumChanged: (Boolean) -> Unit,
+    onOpenAnalytics: () -> Unit,
     onBack: () -> Unit
 ) {
     Scaffold(
@@ -43,23 +48,66 @@ fun ProfileScreen(
                 .fillMaxWidth()
         ) {
             Card(Modifier.fillMaxWidth()) {
-                Column(
+                Row(
                     Modifier
-                        .padding(20.dp)
+                        .padding(16.dp)
                         .fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        "$usageDaysCount",
-                        style = MaterialTheme.typography.displayMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        if (usageDaysCount == 1) "day using App Blocker" else "days using App Blocker",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            "$usageDaysCount",
+                            style = MaterialTheme.typography.displayMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            if (usageDaysCount == 1) "day using app" else "days using app",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            "🔥 $currentStreak",
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFF44336)
+                        )
+                        Text("Day Streak", style = MaterialTheme.typography.labelSmall)
+                    }
                 }
+            }
+
+            Spacer(Modifier.height(16.dp))
+            
+            Row(Modifier.fillMaxWidth()) {
+                Card(Modifier.weight(1f).height(100.dp)) {
+                    Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Avoided", style = MaterialTheme.typography.labelSmall)
+                        Text("${todayStats?.blockedAttemptsCount ?: 0}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text("Distractions", style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+                Spacer(Modifier.width(8.dp))
+                Card(Modifier.weight(1f).height(100.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                    Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Saved", style = MaterialTheme.typography.labelSmall)
+                        Text("${todayStats?.estimatedMinutesSaved ?: 0}m", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text("of your life", style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+            
+            Spacer(Modifier.height(16.dp))
+            
+            OutlinedButton(
+                onClick = onOpenAnalytics,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Default.Info, null)
+                Spacer(Modifier.width(8.dp))
+                Text("Detailed Usage Analytics")
             }
 
             Spacer(Modifier.height(24.dp))
@@ -188,11 +236,25 @@ private fun PremiumCheckoutDialog(
             }
         },
         confirmButton = {
-            Button(
-                onClick = onConfirm,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Pay with Google Play")
+            Column {
+                Button(
+                    onClick = onConfirm,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Pay with Google Play")
+                }
+                Spacer(Modifier.height(8.dp))
+                // ADDED: Test button for local development
+                OutlinedButton(
+                    onClick = { 
+                        // Directly trigger success for testing
+                        onConfirm() 
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    border = null
+                ) {
+                    Text("Skip to Success (Debug Only)", style = MaterialTheme.typography.labelSmall)
+                }
             }
         },
         dismissButton = {

@@ -10,5 +10,7 @@ import androidx.room.PrimaryKey
  */
 @Entity(tableName = "usage_days")
 data class UsageDay(
-    @PrimaryKey val epochDay: Long
+    @PrimaryKey val epochDay: Long,
+    val blockedAttemptsCount: Int = 0,
+    val estimatedMinutesSaved: Int = 0
 )

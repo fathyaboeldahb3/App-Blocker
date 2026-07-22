@@ -51,7 +51,6 @@
         android:label="App Blocker"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.AppBlocker" >
         <activity
             android:name="com.fathy.appblocker.ui.MainActivity"

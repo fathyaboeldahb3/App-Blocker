@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.fathy.appblocker.billing.BillingManager
 import com.fathy.appblocker.service.UsageMonitorService
+import com.fathy.appblocker.ui.screens.AnalyticsScreen
 import com.fathy.appblocker.ui.screens.HomeScreen
 import com.fathy.appblocker.ui.screens.OnboardingScreen
 import com.fathy.appblocker.ui.screens.ProfileScreen
@@ -32,6 +33,7 @@ import kotlinx.coroutines.launch
 private sealed class Screen {
     data object Home : Screen()
     data object Profile : Screen()
+    data object Analytics : Screen()
 }
 
 class MainActivity : ComponentActivity() {
@@ -115,6 +117,7 @@ class MainActivity : ComponentActivity() {
                                 val installedApps by viewModel.installedApps.collectAsStateWithLifecycle()
                                 val focusEnd by viewModel.focusSessionEnd.collectAsStateWithLifecycle()
                                 val isPremium by viewModel.isPremium.collectAsStateWithLifecycle()
+                                val isWhitelist by viewModel.isWhitelistMode.collectAsStateWithLifecycle()
                                 val focusSelectedPackages by viewModel.focusSelectedPackages.collectAsStateWithLifecycle()
 
                                 HomeScreen(
@@ -124,6 +127,7 @@ class MainActivity : ComponentActivity() {
                                     isOverlayEnabled = overlayEnabled,
                                     focusEnd = focusEnd,
                                     isPremium = isPremium,
+                                    isWhitelistMode = isWhitelist,
                                     focusSelectedPackages = focusSelectedPackages,
                                     onRequestUsageAccessPermission = {
                                         startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
@@ -142,15 +146,21 @@ class MainActivity : ComponentActivity() {
                                     onToggleEnabled = viewModel::setEnabled,
                                     onStartFocus = viewModel::startFocusSession,
                                     onStopFocus = viewModel::stopFocusSession,
-                                    onToggleFocusSelection = viewModel::toggleFocusAppSelection
+                                    onToggleFocusSelection = viewModel::toggleFocusAppSelection,
+                                    onToggleWhitelist = viewModel::setWhitelistMode
                                 )
                             }
 
                             is Screen.Profile -> {
                                 val usageDaysCount by viewModel.usageDaysCount.collectAsStateWithLifecycle()
                                 val isPremium by viewModel.isPremium.collectAsStateWithLifecycle()
+                                val currentStreak by viewModel.currentStreak.collectAsStateWithLifecycle()
+                                val todayStats by viewModel.todayUsageStats.collectAsStateWithLifecycle()
+
                                 ProfileScreen(
                                     usageDaysCount = usageDaysCount,
+                                    currentStreak = currentStreak,
+                                    todayStats = todayStats,
                                     isDarkModeEnabled = isDarkMode,
                                     isPremium = isPremium,
                                     onDarkModeChanged = viewModel::setDarkMode,
@@ -158,7 +168,16 @@ class MainActivity : ComponentActivity() {
                                         if (it) billingManager.launchPurchaseFlow(this@MainActivity)
                                         else viewModel.setPremium(false)
                                     },
+                                    onOpenAnalytics = { screen = Screen.Analytics },
                                     onBack = { screen = Screen.Home }
+                                )
+                            }
+                            
+                            is Screen.Analytics -> {
+                                val appUsageRecords by viewModel.appUsageRecords.collectAsStateWithLifecycle()
+                                AnalyticsScreen(
+                                    records = appUsageRecords,
+                                    onBack = { screen = Screen.Profile }
                                 )
                             }
                         }

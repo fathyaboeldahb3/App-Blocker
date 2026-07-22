@@ -3,6 +3,7 @@ package com.fathy.appblocker.billing
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import com.android.billingclient.api.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -84,9 +85,16 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
                     .build()
                 billingClient.launchBillingFlow(activity, flowParams)
             } else {
-                Log.e("BillingManager", "Product not found or error: ${result.debugMessage}")
-                // For testing purposes without Google Play Console setup, 
-                // we might want a fallback or just inform the user.
+                val errorMsg = "Google Play Error: ${result.debugMessage} (Code: ${result.responseCode})"
+                Log.e("BillingManager", errorMsg)
+                
+                activity.runOnUiThread {
+                    Toast.makeText(
+                        activity, 
+                        "Cannot connect to Google Play. Make sure you have created the product 'premium_upgrade' in Play Console.", 
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
     }

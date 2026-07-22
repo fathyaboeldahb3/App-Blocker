@@ -1,5 +1,6 @@
 package com.fathy.appblocker.data
 
+import com.fathy.appblocker.data.model.AppUsageRecord
 import com.fathy.appblocker.data.model.BlockedApp
 import com.fathy.appblocker.data.model.UsageDay
 import kotlinx.coroutines.flow.Flow
@@ -8,12 +9,17 @@ import java.time.ZoneId
 
 class AppBlockerRepository(
     private val blockedAppDao: BlockedAppDao,
-    private val usageDayDao: UsageDayDao
+    private val usageDayDao: UsageDayDao,
+    private val appUsageDao: AppUsageDao
 ) {
 
     fun observeAll(): Flow<List<BlockedApp>> = blockedAppDao.observeAll()
 
     fun observeUsageDaysCount(): Flow<Int> = usageDayDao.observeCount()
+    
+    fun observeAppUsageToday(): Flow<List<AppUsageRecord>> = appUsageDao.observeByDay(todayEpochDay())
+    
+    fun observeUsageStatsToday(): Flow<UsageDay?> = usageDayDao.observeByDay(todayEpochDay())
 
     /**
      * Creates a new limit, or edits an existing one. Always stamps
@@ -85,7 +91,23 @@ class AppBlockerRepository(
 
     /** Marks today as a day the app was actively used (for the Profile screen). */
     suspend fun recordUsageToday() {
-        usageDayDao.insertIfAbsent(UsageDay(todayEpochDay()))
+        val today = todayEpochDay()
+        if (usageDayDao.get(today) == null) {
+            usageDayDao.insertIfAbsent(UsageDay(today))
+        }
+    }
+
+    suspend fun recordBlockAttempt() {
+        val today = todayEpochDay()
+        val day = usageDayDao.get(today) ?: UsageDay(today)
+        usageDayDao.insertIfAbsent(day.copy(blockedAttemptsCount = day.blockedAttemptsCount + 1, estimatedMinutesSaved = day.estimatedMinutesSaved + 5)) // Assume 5 mins saved per block
+    }
+
+    suspend fun addAppUsage(packageName: String, addMillis: Long) {
+        val today = todayEpochDay()
+        val existing = appUsageDao.get(packageName, today)
+        val newTotal = (existing?.usedMillis ?: 0L) + addMillis
+        appUsageDao.upsert(AppUsageRecord(packageName, today, newTotal))
     }
 
     private fun todayEpochDay(): Long =

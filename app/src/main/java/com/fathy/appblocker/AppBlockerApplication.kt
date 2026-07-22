@@ -9,7 +9,7 @@ class AppBlockerApplication : Application() {
 
     val repository: AppBlockerRepository by lazy {
         val db = AppDatabase.getInstance(this)
-        AppBlockerRepository(db.blockedAppDao(), db.usageDayDao())
+        AppBlockerRepository(db.blockedAppDao(), db.usageDayDao(), db.appUsageDao())
     }
 
     val settingsRepository: SettingsRepository by lazy {

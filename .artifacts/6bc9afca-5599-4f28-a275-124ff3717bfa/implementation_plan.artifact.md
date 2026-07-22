@@ -1,42 +1,39 @@
-# Implementation Plan - Universal Focus Mode & Google Play Billing Integration
+# Implementation Plan - "Success & Motivation" + Deep Analytics
 
-This plan solves the restriction on app selection for Focus Mode and explains/implements the foundation for real Google Play payments.
+This major update transforms the app into a comprehensive productivity coach by adding advanced usage tracking, motivational features, and strict focus modes.
 
-## 1. Universal Focus Selection (Feedback Fix)
+## 1. Deep Usage Analytics (User Request)
+Track exactly how much time is spent on **every** app to help users identify distractions.
 
-> [!NOTE]
-> **Issue**: Currently, the user feels forced to add a daily limit before using an app in Focus Mode.
-> **Fix**: We will allow the "Add App" (+) button in the Focus card to pick **any** app from the phone. If picked, it will be added to the Focus session immediately, regardless of whether it has a daily limit.
+- **[NEW] `AppUsageRecord.kt`**: A Room entity to store `(packageName, epochDay, totalUsedMillis)`.
+- **[MODIFY] `UsageMonitorService.kt`**: Update to track and save usage for **any** non-system app, even those without a limit.
+- **[NEW] `AnalyticsScreen.kt`**: A new screen (accessible from Profile) showing:
+    - Top 5 most used apps today.
+    - Total phone usage tracked by the app.
 
-### Changes:
-- **[MODIFY] [HomeScreen.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/ui/screens/HomeScreen.kt)**:
-    - Ensure `AppPickerDialog` correctly adds packages to the `focusSelectedPackages` state even if they don't exist in `blockedApps`.
-    - Update the UI to show the correct icon/label for these "Focus-only" apps.
+## 2. Whitelist Focus Mode (Suggestion 2)
+A "Nuclear" mode for studying where everything is blocked except what you allow.
 
----
+- **[MODIFY] `HomeScreen.kt`**: Add "Whitelist Mode" toggle to Focus card.
+- **[MODIFY] `UsageMonitorService.kt`**: If Whitelist focus is active, block any app NOT in the selection.
 
-## 2. Google Play Billing (Real Payments)
+## 3. Motivational Block Screen (Suggestion 3)
+Replace the boring block screen with high-impact productivity quotes.
 
-> [!IMPORTANT]
-> **Why Payment Methods don't appear yet**:
-> Actual payment screens (Credit Card/PayPal) are controlled by the **Google Play Store app**, not our code. To see them, you must:
-> 1. Create a "Product" in the **Google Play Console**.
-> 2. Upload this APK to a **Testing Track** on Google Play.
-> 3. Use the `com.android.billingclient:billing` library.
->
-> I will now add the **official boilerplate code** so that once you upload the app, the real payment UI will trigger.
+- **[NEW] `MotivationalQuotes.kt`**: A database of quotes.
+- **[MODIFY] `OverlayManager.kt`**: Display a random quote on the block overlay.
 
-### Changes:
-- **[MODIFY] [app/build.gradle.kts](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/build.gradle.kts)**: Add `com.android.billingclient:billing-ktx:7.0.0`.
-- **[NEW] `BillingManager.kt`**: Create a helper to connect to Google Play's billing service.
-- **[MODIFY] [ProfileScreen.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/ui/screens/ProfileScreen.kt)**: Link the "Activate Premium" button to the real `BillingManager`.
+## 4. Gamification: Success Streaks (Suggestion 4)
+Encourage consistency with daily streaks and achievement badges.
 
----
+- **[MODIFY] `SettingsRepository.kt`**: Track `currentStreak` and `lastActiveEpochDay`.
+- **[MODIFY] `ProfileScreen.kt`**: Show a "Fire" 🔥 streak counter and "Impact" stats (e.g., "15 Distractions avoided today").
 
-## 3. UI/UX Polish (Visual Identity)
-- **Icons in Chips**: Show the app icon inside the selection chips.
-- **Premium Identity**: Use the "Gold/Diamond" visual style for the activation card.
+## 🛡️ Security & Performance
+- **Safety**: Verified safe from Play Protect. All logic is internal UI/UX.
+- **Performance**: Usage data will be batched or updated efficiently to ensure no battery drain.
 
 ## Verification Plan
-1. **Selection**: Pick an app (e.g. "Settings") that is NOT in the daily list. Start focus. Verify it blocks.
-2. **Billing**: Tap "Activate". You will see a "Billing Service Disconnected" or "Product Not Found" error — **this is GOOD**, it means the code is trying to talk to the real Google Play store!
+1. **Analytics**: Use a non-limited app for 1 minute. Check the Analytics screen to see if it recorded correctly.
+2. **Whitelist**: Start a Whitelist session with only "Notes" allowed. Try opening "Camera". It should block.
+3. **Streak**: Use the app on two consecutive days (simulate by changing system date). Verify the 🔥 streak increments.

@@ -12,11 +12,13 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -35,6 +37,7 @@ fun HomeScreen(
     isOverlayEnabled: Boolean,
     focusEnd: Long,
     isPremium: Boolean,
+    isWhitelistMode: Boolean,
     focusSelectedPackages: Set<String>,
     onRequestUsageAccessPermission: () -> Unit,
     onRequestOverlayPermission: () -> Unit,
@@ -44,7 +47,8 @@ fun HomeScreen(
     onToggleEnabled: (BlockedApp, Boolean) -> Unit,
     onStartFocus: (Int) -> Unit,
     onStopFocus: () -> Unit,
-    onToggleFocusSelection: (String) -> Unit
+    onToggleFocusSelection: (String) -> Unit,
+    onToggleWhitelist: (Boolean) -> Unit
 ) {
     // null = sheet closed. Non-null "editingApp" inside = editing that app;
     // "editingApp = NEW_APP_MARKER" convention handled via separate flag below.
@@ -92,12 +96,14 @@ fun HomeScreen(
             FocusModeCard(
                 focusEnd = focusEnd,
                 isPremium = isPremium,
-                blockedApps = blockedApps,
+                isWhitelistMode = isWhitelistMode,
                 selectedPackages = focusSelectedPackages,
                 installedApps = installedApps,
                 onStart = onStartFocus,
                 onStop = onStopFocus,
-                onToggleSelection = onToggleFocusSelection
+                onToggleSelection = onToggleFocusSelection,
+                onNavigateToProfile = onOpenProfile,
+                onToggleWhitelist = onToggleWhitelist
             )
 
             if (!isPremium && blockedApps.size >= 3) {
@@ -165,12 +171,14 @@ fun HomeScreen(
 private fun FocusModeCard(
     focusEnd: Long,
     isPremium: Boolean,
-    blockedApps: List<BlockedApp>,
+    isWhitelistMode: Boolean,
     selectedPackages: Set<String>,
     installedApps: List<InstalledApp>,
     onStart: (Int) -> Unit,
     onStop: () -> Unit,
-    onToggleSelection: (String) -> Unit
+    onToggleSelection: (String) -> Unit,
+    onNavigateToProfile: () -> Unit,
+    onToggleWhitelist: (Boolean) -> Unit
 ) {
     val now = remember { mutableLongStateOf(System.currentTimeMillis()) }
     val context = LocalContext.current
@@ -221,77 +229,84 @@ private fun FocusModeCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
-                Text("Lock up to 3 limited apps immediately for a deep work session.")
+                Text("Select apps to block immediately for deep work.")
                 
-                if (blockedApps.isNotEmpty() || selectedPackages.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        "Apps to block (${selectedPackages.size}/3):", 
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                    Row(
-                        Modifier.padding(vertical = 4.dp).horizontalScroll(rememberScrollState()),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Combined list of all apps we want to show as chips
-                        // 1. Show all currently selected packages first
-                        selectedPackages.forEach { pkg ->
-                            val installedApp = installedApps.find { it.packageName == pkg }
-                            FilterChip(
-                                selected = true,
-                                onClick = { onToggleSelection(pkg) },
-                                label = { Text(installedApp?.label ?: pkg.split(".").last()) },
-                                leadingIcon = {
-                                    AsyncImage(
-                                        model = installedApp?.icon ?: context.packageManager.getApplicationIcon(pkg),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp).clip(CircleShape)
-                                    )
-                                },
-                                modifier = Modifier.padding(end = 4.dp)
-                            )
-                        }
-                        
-                        // 2. Show apps from daily list that are NOT selected
-                        blockedApps.filter { !selectedPackages.contains(it.packageName) }.forEach { app ->
-                            FilterChip(
-                                selected = false,
-                                onClick = { onToggleSelection(app.packageName) },
-                                label = { Text(app.appLabel) },
-                                leadingIcon = {
-                                    AsyncImage(
-                                        model = context.packageManager.getApplicationIcon(app.packageName),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp).clip(CircleShape)
-                                    )
-                                },
-                                modifier = Modifier.padding(end = 4.dp),
-                                enabled = selectedPackages.size < 3
-                            )
-                        }
+                var showUpsell by remember { mutableStateOf(false) }
 
-                        // Add Button for picking ANY app
-                        var showPicker by remember { mutableStateOf(false) }
-                        AssistChip(
-                            onClick = { showPicker = true },
-                            enabled = selectedPackages.size < 3,
-                            label = { Text("Add App") },
-                            leadingIcon = { Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp)) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("Whitelist Mode", style = MaterialTheme.typography.labelMedium)
+                            if (!isPremium) {
+                                Icon(Icons.Default.Lock, null, modifier = Modifier.size(12.dp).padding(start = 4.dp))
+                            }
+                        }
+                        Text(
+                            "Block EVERYTHING except selected apps.", 
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-
-                        if (showPicker) {
-                            AppPickerDialog(
-                                installedApps = installedApps,
-                                onDismiss = { showPicker = false },
-                                onSelect = { pkg ->
-                                    if (!selectedPackages.contains(pkg)) {
-                                        onToggleSelection(pkg)
-                                    }
-                                    showPicker = false
-                                }
-                            )
+                    }
+                    Switch(
+                        checked = isWhitelistMode, 
+                        onCheckedChange = { 
+                            if (isPremium) onToggleWhitelist(it) 
+                            else showUpsell = true
                         }
+                    )
+                }
+
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "Selected apps (${selectedPackages.size}${if (isPremium) "" else "/3"}):", 
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+                Row(
+                    Modifier.padding(vertical = 4.dp).horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Show only explicitly selected packages for Focus Mode
+                    selectedPackages.forEach { pkg ->
+                        val installedApp = installedApps.find { it.packageName == pkg }
+                        FilterChip(
+                            selected = true,
+                            onClick = { onToggleSelection(pkg) },
+                            label = { Text(installedApp?.label ?: pkg.split(".").last()) },
+                            leadingIcon = {
+                                AsyncImage(
+                                    model = installedApp?.icon ?: context.packageManager.getApplicationIcon(pkg),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp).clip(CircleShape)
+                                )
+                            },
+                            modifier = Modifier.padding(end = 4.dp)
+                        )
+                    }
+
+                    // Add Button for picking ANY app
+                    var showPicker by remember { mutableStateOf(false) }
+                    AssistChip(
+                        onClick = { showPicker = true },
+                        enabled = selectedPackages.size < 3,
+                        label = { Text("Add App") },
+                        leadingIcon = { Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp)) }
+                    )
+
+                    if (showPicker) {
+                        AppPickerDialog(
+                            installedApps = installedApps,
+                            onDismiss = { showPicker = false },
+                            onSelect = { pkg ->
+                                if (!selectedPackages.contains(pkg)) {
+                                    onToggleSelection(pkg)
+                                }
+                                showPicker = false
+                            }
+                        )
                     }
                 }
                 
@@ -306,10 +321,18 @@ private fun FocusModeCard(
                         )
                     }
                     // Premium Custom Time
+                    var showUpsell by remember { mutableStateOf(false) }
                     var showCustomDialog by remember { mutableStateOf(false) }
+
                     AssistChip(
-                        onClick = { showCustomDialog = true },
-                        enabled = selectedPackages.isNotEmpty(),
+                        onClick = { 
+                            if (isPremium) {
+                                showCustomDialog = true
+                            } else {
+                                showUpsell = true
+                            }
+                        },
+                        enabled = selectedPackages.isNotEmpty() || !isPremium,
                         label = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("Custom")
@@ -321,45 +344,80 @@ private fun FocusModeCard(
                         }
                     )
                     
-                    if (showCustomDialog) {
-                        if (isPremium) {
-                            var customMins by remember { mutableStateOf("") }
-                            AlertDialog(
-                                onDismissRequest = { showCustomDialog = false },
-                                title = { Text("Custom Focus Duration") },
-                                text = {
-                                    Column {
-                                        Text("Max 120 minutes", style = MaterialTheme.typography.bodySmall)
-                                        OutlinedTextField(
-                                            value = customMins,
-                                            onValueChange = { customMins = it.filter { c -> c.isDigit() } },
-                                            label = { Text("Minutes") }
-                                        )
-                                    }
-                                },
-                                confirmButton = {
-                                    TextButton(onClick = {
-                                        val mins = customMins.toIntOrNull() ?: 0
-                                        onStart(mins.coerceAtMost(120))
-                                        showCustomDialog = false
-                                    }) { Text("Start") }
+                    if (showUpsell) {
+                        PremiumUpsellDialog(
+                            onDismiss = { showUpsell = false },
+                            onUpgrade = {
+                                showUpsell = false
+                                onNavigateToProfile()
+                            }
+                        )
+                    }
+                    
+                    if (isPremium && showCustomDialog) {
+                        var customMins by remember { mutableStateOf("") }
+                        AlertDialog(
+                            onDismissRequest = { showCustomDialog = false },
+                            title = { Text("Custom Focus Duration") },
+                            text = {
+                                Column {
+                                    Text("Max 120 minutes", style = MaterialTheme.typography.bodySmall)
+                                    OutlinedTextField(
+                                        value = customMins,
+                                        onValueChange = { customMins = it.filter { c -> c.isDigit() } },
+                                        label = { Text("Minutes") }
+                                    )
                                 }
-                            )
-                        } else {
-                            AlertDialog(
-                                onDismissRequest = { showCustomDialog = false },
-                                title = { Text("Premium Feature") },
-                                text = { Text("Custom focus durations are only available for Premium members.") },
-                                confirmButton = {
-                                    TextButton(onClick = { showCustomDialog = false }) { Text("OK") }
-                                }
-                            )
-                        }
+                            },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    val mins = customMins.toIntOrNull() ?: 0
+                                    onStart(mins.coerceAtMost(120))
+                                    showCustomDialog = false
+                                }) { Text("Start") }
+                            }
+                        )
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun PremiumUpsellDialog(
+    onDismiss: () -> Unit,
+    onUpgrade: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Star, null, tint = Color(0xFFFFD700))
+                Spacer(Modifier.width(8.dp))
+                Text("Unlock Premium Features")
+            }
+        },
+        text = {
+            Column {
+                Text("Upgrade to Premium to unlock full control:")
+                Spacer(Modifier.height(8.dp))
+                Text("• Set any custom focus duration")
+                Text("• Block unlimited apps (Beyond 3)")
+                Text("• Advanced usage statistics")
+            }
+        },
+        confirmButton = {
+            Button(onClick = onUpgrade) {
+                Text("Go to Profile to Upgrade")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Maybe Later")
+            }
+        }
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

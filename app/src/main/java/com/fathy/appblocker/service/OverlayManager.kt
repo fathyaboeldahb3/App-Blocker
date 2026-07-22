@@ -10,6 +10,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.fathy.appblocker.utils.MotivationalQuotes
 
 /**
  * Draws a full-screen black overlay with a "time's up" message on top of the
@@ -67,6 +68,15 @@ class OverlayManager(private val context: Context) {
             setPadding(48, 24, 48, 48)
         }
 
+        val quote = TextView(context).apply {
+            text = "\"${MotivationalQuotes.getRandomQuote()}\""
+            setTextColor(Color.parseColor("#FFD700")) // Gold
+            textSize = 18f
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+            gravity = Gravity.CENTER
+            setPadding(64, 0, 64, 48)
+        }
+
         val closeButton = Button(context).apply {
             text = "Go Home"
             setOnClickListener {
@@ -77,6 +87,7 @@ class OverlayManager(private val context: Context) {
 
         root.addView(title)
         root.addView(subtitle)
+        root.addView(quote)
         root.addView(closeButton)
 
         overlayView = root

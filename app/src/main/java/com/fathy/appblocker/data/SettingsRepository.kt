@@ -1,10 +1,7 @@
 package com.fathy.appblocker.data
 
 import android.content.Context
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -18,6 +15,9 @@ class SettingsRepository(private val context: Context) {
     private val focusSessionEndKey = longPreferencesKey("focus_session_end_timestamp")
     private val isPremiumKey = booleanPreferencesKey("is_premium_user")
     private val focusSelectedPackagesKey = stringSetPreferencesKey("focus_selected_packages")
+    private val isWhitelistModeKey = booleanPreferencesKey("is_whitelist_mode")
+    private val currentStreakKey = intPreferencesKey("current_streak")
+    private val lastActiveEpochDayKey = longPreferencesKey("last_active_epoch_day")
 
     val isDarkModeEnabled: Flow<Boolean> =
         context.dataStore.data.map { it[darkModeKey] ?: false }
@@ -33,6 +33,12 @@ class SettingsRepository(private val context: Context) {
 
     val focusSelectedPackages: Flow<Set<String>> =
         context.dataStore.data.map { it[focusSelectedPackagesKey] ?: emptySet() }
+
+    val isWhitelistMode: Flow<Boolean> =
+        context.dataStore.data.map { it[isWhitelistModeKey] ?: false }
+
+    val currentStreak: Flow<Int> =
+        context.dataStore.data.map { it[currentStreakKey] ?: 0 }
 
     suspend fun setDarkModeEnabled(enabled: Boolean) {
         context.dataStore.edit { it[darkModeKey] = enabled }
@@ -52,5 +58,26 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setFocusSelectedPackages(packages: Set<String>) {
         context.dataStore.edit { it[focusSelectedPackagesKey] = packages }
+    }
+
+    suspend fun setWhitelistMode(enabled: Boolean) {
+        context.dataStore.edit { it[isWhitelistModeKey] = enabled }
+    }
+
+    suspend fun updateStreak() {
+        val today = java.time.LocalDate.now().toEpochDay()
+        context.dataStore.edit { prefs ->
+            val lastDay = prefs[lastActiveEpochDayKey] ?: 0L
+            val currentStreak = prefs[currentStreakKey] ?: 0
+            
+            if (lastDay == today) return@edit // Already counted today
+            
+            if (lastDay == today - 1) {
+                prefs[currentStreakKey] = currentStreak + 1
+            } else {
+                prefs[currentStreakKey] = 1
+            }
+            prefs[lastActiveEpochDayKey] = today
+        }
     }
 }

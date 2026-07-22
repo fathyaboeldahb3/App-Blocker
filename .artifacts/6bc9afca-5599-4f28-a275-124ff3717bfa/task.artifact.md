@@ -1,13 +1,22 @@
-# Tasks - Universal Focus Mode & Billing Integration
+# Tasks - "Success & Motivation" Update
 
-- [x] Add Google Play Billing Library to `app/build.gradle.kts`
-- [x] Universal Focus Mode
-    - [x] Update UI to show icons in Focus chips
-    - [x] Implement searching and adding ANY app to Focus list
-    - [x] Decouple Focus list from Daily Limit list in `UsageMonitorService`
-- [x] Billing Integration
-    - [x] Implement `BillingManager` (Boilerplate for real Google Play connection)
-    - [x] Connect `ProfileScreen` to real billing flow
-- [x] Verification
-    - [x] Verify selection of non-limited apps
-    - [x] Verify build success and code structure
+- [/] Data & Persistence
+    - [ ] Update `UsageDay` entity with stats
+    - [ ] Create `AppUsageRecord` entity for detailed analytics
+    - [ ] Update `AppDatabase` (Destructive migration to v4)
+    - [ ] Update `SettingsRepository` with Streak and Whitelist keys
+- [/] Background Service logic
+    - [ ] Implement Whitelist Mode in `UsageMonitorService`
+    - [ ] Implement total usage tracking for all apps
+    - [ ] Implement block attempt tracking
+- [/] Motivation & Overlay
+    - [ ] Create `MotivationalQuotes.kt`
+    - [ ] Update `OverlayManager` to display random quotes
+- [/] UI Updates
+    - [ ] Add Whitelist toggle to `HomeScreen`
+    - [ ] Add Streak and Impact cards to `ProfileScreen`
+    - [ ] Create `AnalyticsScreen` for usage details
+- [ ] Verification
+    - [ ] Test analytics recording
+    - [ ] Test Whitelist focus mode
+    - [ ] Test Streak logic

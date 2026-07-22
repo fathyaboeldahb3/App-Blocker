@@ -60,6 +60,10 @@ class UsageMonitorService : Service() {
     private var baseUsedMillis = 0L
     private var dailyLimitMillis = Long.MAX_VALUE
     private var lastRecordedUsageDay = -1L
+    
+    // Analytics tracking
+    private var analyticsTrackedPackage: String? = null
+    private var analyticsSessionStart = 0L
 
     companion object {
         private const val TICK_INTERVAL_MS = 1_000L
@@ -123,9 +127,24 @@ class UsageMonitorService : Service() {
                 handleAppSwitch(current)
             }
 
+            // Always track general app usage for analytics
+            if (current != analyticsTrackedPackage) {
+                flushAnalytics()
+                analyticsTrackedPackage = current
+                analyticsSessionStart = SystemClock.elapsedRealtime()
+            }
+
             if (trackingActive && current == trackedPackage) {
                 tickUsage()
             }
+        }
+    }
+
+    private suspend fun flushAnalytics() {
+        val pkg = analyticsTrackedPackage ?: return
+        val elapsed = SystemClock.elapsedRealtime() - analyticsSessionStart
+        if (elapsed > 0) {
+            repository.addAppUsage(pkg, elapsed)
         }
     }
 
@@ -158,13 +177,24 @@ class UsageMonitorService : Service() {
     private suspend fun handleAppSwitch(newPackage: String) {
         trackedPackage = newPackage
         trackingActive = false
+        
+        // Update Streak whenever any tracked activity happens
+        settingsRepository.updateStreak()
 
         // Check Focus Session
         val focusEnd = settingsRepository.focusSessionEndTimestamp.first()
         if (System.currentTimeMillis() < focusEnd) {
             val selected = settingsRepository.focusSelectedPackages.first()
-            if (newPackage in selected) {
-                // For Focus Mode, we block even if there is no Room record
+            val isWhitelist = settingsRepository.isWhitelistMode.first()
+            
+            val shouldBlock = if (isWhitelist) {
+                newPackage !in selected // Block everything EXCEPT selected
+            } else {
+                newPackage in selected // Block only selected
+            }
+
+            if (shouldBlock) {
+                repository.recordBlockAttempt()
                 val record = repository.getFreshRecord(newPackage)
                 val label = record?.appLabel ?: getAppLabel(newPackage)
                 showBlockOverlay(label)
@@ -205,6 +235,7 @@ class UsageMonitorService : Service() {
 
         if (totalUsedToday >= dailyLimitMillis) {
             trackingActive = false
+            repository.recordBlockAttempt()
             val fresh = repository.getFreshRecord(pkg) ?: return
             showBlockOverlay(fresh)
         }

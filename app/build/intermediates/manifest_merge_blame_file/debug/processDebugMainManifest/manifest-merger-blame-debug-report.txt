@@ -88,218 +88,217 @@
 52-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:27:9-54
 53        android:supportsRtl="true"
 53-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:29:9-35
-54        android:testOnly="true"
-55        android:theme="@style/Theme.AppBlocker" >
-55-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:30:9-48
-56        <activity
-56-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:32:9-40:20
-57            android:name="com.fathy.appblocker.ui.MainActivity"
-57-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:33:13-44
-58            android:exported="true"
-58-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:34:13-36
-59            android:label="App Blocker" >
-59-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:35:13-40
-60            <intent-filter>
-60-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:36:13-39:29
-61                <action android:name="android.intent.action.MAIN" />
-61-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:37:17-69
-61-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:37:25-66
-62
-63                <category android:name="android.intent.category.LAUNCHER" />
-63-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:38:17-77
-63-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:38:27-74
-64            </intent-filter>
-65        </activity>
-66
-67        <!--
-68             The core of the app: polls the foreground app via UsageStatsManager
-69             and enforces the daily limits. Runs as a foreground service since
-70             UsageStatsManager has no instant "app changed" callback.
-71        -->
-72        <service
-72-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:45:9-52:19
-73            android:name="com.fathy.appblocker.service.UsageMonitorService"
-73-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:46:13-56
-74            android:exported="false"
-74-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:47:13-37
-75            android:foregroundServiceType="specialUse" >
-75-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:48:13-55
-76            <property
-76-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:49:13-51:89
-77                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-77-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:50:17-76
-78                android:value="Enforces user-defined daily time limits on other apps" />
-78-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:51:17-86
-79        </service>
-80
-81        <receiver
-81-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:54:9-60:20
-82            android:name="com.fathy.appblocker.service.BootReceiver"
-82-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:55:13-49
-83            android:exported="false" >
-83-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:56:13-37
-84            <intent-filter>
-84-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:57:13-59:29
-85                <action android:name="android.intent.action.BOOT_COMPLETED" />
-85-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:58:17-79
-85-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:58:25-76
-86            </intent-filter>
-87        </receiver>
-88
-89        <meta-data
-89-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:19:9-21:37
-90            android:name="com.google.android.play.billingclient.version"
-90-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:20:13-73
-91            android:value="7.0.0" />
-91-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:21:13-34
-92
-93        <activity
-93-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:23:9-27:75
-94            android:name="com.android.billingclient.api.ProxyBillingActivity"
-94-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:24:13-78
-95            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-95-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:25:13-96
-96            android:exported="false"
-96-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:26:13-37
-97            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-97-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:27:13-72
-98        <activity
-98-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:28:9-32:75
-99            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
-99-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:29:13-80
-100            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-100-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:30:13-96
-101            android:exported="false"
-101-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:31:13-37
-102            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-102-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:32:13-72
-103        <activity
-103-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:20:9-22:45
-104            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-104-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:20:19-85
-105            android:exported="false"
-105-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:22:19-43
-106            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-106-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:21:19-78
-107
-108        <meta-data
-108-->[com.google.android.gms:play-services-basement:18.3.0] E:\.gradle\caches\9.0.0\transforms\893c86346154de6666826cbce570e5fb\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:21:9-23:69
-109            android:name="com.google.android.gms.version"
-109-->[com.google.android.gms:play-services-basement:18.3.0] E:\.gradle\caches\9.0.0\transforms\893c86346154de6666826cbce570e5fb\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:22:13-58
-110            android:value="@integer/google_play_services_version" />
-110-->[com.google.android.gms:play-services-basement:18.3.0] E:\.gradle\caches\9.0.0\transforms\893c86346154de6666826cbce570e5fb\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:23:13-66
-111
-112        <activity
-112-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:23:9-25:39
-113            android:name="androidx.compose.ui.tooling.PreviewActivity"
-113-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:24:13-71
-114            android:exported="true" />
-114-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:25:13-36
-115
-116        <provider
-116-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-117            android:name="androidx.startup.InitializationProvider"
-117-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:25:13-67
-118            android:authorities="com.fathy.appblocker.androidx-startup"
-118-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:26:13-68
-119            android:exported="false" >
-119-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:27:13-37
-120            <meta-data
-120-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-121                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-121-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
-122                android:value="androidx.startup" />
-122-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
-123            <meta-data
-123-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:29:13-31:52
-124                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-124-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:30:17-78
-125                android:value="androidx.startup" />
-125-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:31:17-49
-126            <meta-data
-126-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-127                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-127-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
-128                android:value="androidx.startup" />
-128-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-129        </provider>
-130
-131        <service
-131-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-132            android:name="androidx.room.MultiInstanceInvalidationService"
-132-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-133            android:directBootAware="true"
-133-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-134            android:exported="false" />
-134-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-135
-136        <receiver
-136-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-137            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-137-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
-138            android:directBootAware="false"
-138-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
-139            android:enabled="true"
-139-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-140            android:exported="true"
-140-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-141            android:permission="android.permission.DUMP" >
-141-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-142            <intent-filter>
-142-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-143                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-143-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-143-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-144            </intent-filter>
-145            <intent-filter>
-145-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-146                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-146-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-146-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-147            </intent-filter>
-148            <intent-filter>
-148-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-149                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-149-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-149-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
-150            </intent-filter>
-151            <intent-filter>
-151-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-152                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-152-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-152-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
-153            </intent-filter>
-154        </receiver>
-155
-156        <service
-156-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
-157            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-157-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
-158            android:exported="false" >
-158-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
-159            <meta-data
-159-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
-160                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-160-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
-161                android:value="cct" />
-161-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
-162        </service>
-163        <service
-163-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
-164            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-164-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
-165            android:exported="false"
-165-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
-166            android:permission="android.permission.BIND_JOB_SERVICE" >
-166-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
-167        </service>
-168
-169        <receiver
-169-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
-170            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-170-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
-171            android:exported="false" />
-171-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
-172    </application>
-173
-174</manifest>
+54        android:theme="@style/Theme.AppBlocker" >
+54-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:30:9-48
+55        <activity
+55-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:32:9-40:20
+56            android:name="com.fathy.appblocker.ui.MainActivity"
+56-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:33:13-44
+57            android:exported="true"
+57-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:34:13-36
+58            android:label="App Blocker" >
+58-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:35:13-40
+59            <intent-filter>
+59-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:36:13-39:29
+60                <action android:name="android.intent.action.MAIN" />
+60-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:37:17-69
+60-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:37:25-66
+61
+62                <category android:name="android.intent.category.LAUNCHER" />
+62-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:38:17-77
+62-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:38:27-74
+63            </intent-filter>
+64        </activity>
+65
+66        <!--
+67             The core of the app: polls the foreground app via UsageStatsManager
+68             and enforces the daily limits. Runs as a foreground service since
+69             UsageStatsManager has no instant "app changed" callback.
+70        -->
+71        <service
+71-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:45:9-52:19
+72            android:name="com.fathy.appblocker.service.UsageMonitorService"
+72-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:46:13-56
+73            android:exported="false"
+73-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:47:13-37
+74            android:foregroundServiceType="specialUse" >
+74-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:48:13-55
+75            <property
+75-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:49:13-51:89
+76                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+76-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:50:17-76
+77                android:value="Enforces user-defined daily time limits on other apps" />
+77-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:51:17-86
+78        </service>
+79
+80        <receiver
+80-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:54:9-60:20
+81            android:name="com.fathy.appblocker.service.BootReceiver"
+81-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:55:13-49
+82            android:exported="false" >
+82-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:56:13-37
+83            <intent-filter>
+83-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:57:13-59:29
+84                <action android:name="android.intent.action.BOOT_COMPLETED" />
+84-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:58:17-79
+84-->C:\Users\hp\OneDrive\Desktop\progect\AppBlocker2\app\src\main\AndroidManifest.xml:58:25-76
+85            </intent-filter>
+86        </receiver>
+87
+88        <meta-data
+88-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:19:9-21:37
+89            android:name="com.google.android.play.billingclient.version"
+89-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:20:13-73
+90            android:value="7.0.0" />
+90-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:21:13-34
+91
+92        <activity
+92-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:23:9-27:75
+93            android:name="com.android.billingclient.api.ProxyBillingActivity"
+93-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:24:13-78
+94            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+94-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:25:13-96
+95            android:exported="false"
+95-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:26:13-37
+96            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+96-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:27:13-72
+97        <activity
+97-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:28:9-32:75
+98            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
+98-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:29:13-80
+99            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+99-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:30:13-96
+100            android:exported="false"
+100-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:31:13-37
+101            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+101-->[com.android.billingclient:billing:7.0.0] E:\.gradle\caches\9.0.0\transforms\ddee5684b1f4ec57976b7fe489a816cd\transformed\jetified-billing-7.0.0\AndroidManifest.xml:32:13-72
+102        <activity
+102-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:20:9-22:45
+103            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+103-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:20:19-85
+104            android:exported="false"
+104-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:22:19-43
+105            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+105-->[com.google.android.gms:play-services-base:18.3.0] E:\.gradle\caches\9.0.0\transforms\23df2b1c046bf7eb1167e4b53d7c88bf\transformed\jetified-play-services-base-18.3.0\AndroidManifest.xml:21:19-78
+106
+107        <meta-data
+107-->[com.google.android.gms:play-services-basement:18.3.0] E:\.gradle\caches\9.0.0\transforms\893c86346154de6666826cbce570e5fb\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:21:9-23:69
+108            android:name="com.google.android.gms.version"
+108-->[com.google.android.gms:play-services-basement:18.3.0] E:\.gradle\caches\9.0.0\transforms\893c86346154de6666826cbce570e5fb\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:22:13-58
+109            android:value="@integer/google_play_services_version" />
+109-->[com.google.android.gms:play-services-basement:18.3.0] E:\.gradle\caches\9.0.0\transforms\893c86346154de6666826cbce570e5fb\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:23:13-66
+110
+111        <activity
+111-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:23:9-25:39
+112            android:name="androidx.compose.ui.tooling.PreviewActivity"
+112-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:24:13-71
+113            android:exported="true" />
+113-->[androidx.compose.ui:ui-tooling-android:1.6.8] E:\.gradle\caches\9.0.0\transforms\5e3459d3f5df419bb438ebe6aad50311\transformed\jetified-ui-tooling-release\AndroidManifest.xml:25:13-36
+114
+115        <provider
+115-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+116            android:name="androidx.startup.InitializationProvider"
+116-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:25:13-67
+117            android:authorities="com.fathy.appblocker.androidx-startup"
+117-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:26:13-68
+118            android:exported="false" >
+118-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:27:13-37
+119            <meta-data
+119-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+120                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+120-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
+121                android:value="androidx.startup" />
+121-->[androidx.emoji2:emoji2:1.3.0] E:\.gradle\caches\9.0.0\transforms\9483af97faee6f8008eb344577a13f00\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
+122            <meta-data
+122-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:29:13-31:52
+123                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+123-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:30:17-78
+124                android:value="androidx.startup" />
+124-->[androidx.lifecycle:lifecycle-process:2.8.4] E:\.gradle\caches\9.0.0\transforms\91e9bb02013246e198fadf7f228ee56d\transformed\jetified-lifecycle-process-2.8.4\AndroidManifest.xml:31:17-49
+125            <meta-data
+125-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+126                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+127                android:value="androidx.startup" />
+127-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+128        </provider>
+129
+130        <service
+130-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+131            android:name="androidx.room.MultiInstanceInvalidationService"
+131-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+132            android:directBootAware="true"
+132-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+133            android:exported="false" />
+133-->[androidx.room:room-runtime:2.6.1] E:\.gradle\caches\9.0.0\transforms\225ea29b790c9f99d4d6e17159dca638\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+134
+135        <receiver
+135-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+136            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+136-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+137            android:directBootAware="false"
+137-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+138            android:enabled="true"
+138-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+139            android:exported="true"
+139-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+140            android:permission="android.permission.DUMP" >
+140-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+141            <intent-filter>
+141-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+142                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+142-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+142-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+143            </intent-filter>
+144            <intent-filter>
+144-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+145                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+145-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+145-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+146            </intent-filter>
+147            <intent-filter>
+147-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+148                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+148-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+148-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+149            </intent-filter>
+150            <intent-filter>
+150-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+151                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+151-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+151-->[androidx.profileinstaller:profileinstaller:1.3.1] E:\.gradle\caches\9.0.0\transforms\9abf39940b97038bd89e1dd686b05453\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+152            </intent-filter>
+153        </receiver>
+154
+155        <service
+155-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+156            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+156-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+157            android:exported="false" >
+157-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+158            <meta-data
+158-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+159                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+159-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+160                android:value="cct" />
+160-->[com.google.android.datatransport:transport-backend-cct:3.1.8] E:\.gradle\caches\9.0.0\transforms\da27856601f838c546e319ced842dd32\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+161        </service>
+162        <service
+162-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+163            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+163-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+164            android:exported="false"
+164-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+165            android:permission="android.permission.BIND_JOB_SERVICE" >
+165-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+166        </service>
+167
+168        <receiver
+168-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+169            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+169-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+170            android:exported="false" />
+170-->[com.google.android.datatransport:transport-runtime:3.1.8] E:\.gradle\caches\9.0.0\transforms\9460acdf5236815153feac039f010137\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+171    </application>
+172
+173</manifest>

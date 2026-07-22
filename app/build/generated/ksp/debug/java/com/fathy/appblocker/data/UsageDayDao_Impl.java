@@ -1,11 +1,14 @@
 package com.fathy.appblocker.data;
 
 import android.database.Cursor;
+import android.os.CancellationSignal;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
 import com.fathy.appblocker.data.model.UsageDay;
@@ -37,13 +40,15 @@ public final class UsageDayDao_Impl implements UsageDayDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR IGNORE INTO `usage_days` (`epochDay`) VALUES (?)";
+        return "INSERT OR REPLACE INTO `usage_days` (`epochDay`,`blockedAttemptsCount`,`estimatedMinutesSaved`) VALUES (?,?,?)";
       }
 
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final UsageDay entity) {
         statement.bindLong(1, entity.getEpochDay());
+        statement.bindLong(2, entity.getBlockedAttemptsCount());
+        statement.bindLong(3, entity.getEstimatedMinutesSaved());
       }
     };
   }
@@ -83,6 +88,83 @@ public final class UsageDayDao_Impl implements UsageDayDao {
             _result = _tmp;
           } else {
             _result = 0;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public Object get(final long epochDay, final Continuation<? super UsageDay> $completion) {
+    final String _sql = "SELECT * FROM usage_days WHERE epochDay = ?";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, epochDay);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<UsageDay>() {
+      @Override
+      @Nullable
+      public UsageDay call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfEpochDay = CursorUtil.getColumnIndexOrThrow(_cursor, "epochDay");
+          final int _cursorIndexOfBlockedAttemptsCount = CursorUtil.getColumnIndexOrThrow(_cursor, "blockedAttemptsCount");
+          final int _cursorIndexOfEstimatedMinutesSaved = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedMinutesSaved");
+          final UsageDay _result;
+          if (_cursor.moveToFirst()) {
+            final long _tmpEpochDay;
+            _tmpEpochDay = _cursor.getLong(_cursorIndexOfEpochDay);
+            final int _tmpBlockedAttemptsCount;
+            _tmpBlockedAttemptsCount = _cursor.getInt(_cursorIndexOfBlockedAttemptsCount);
+            final int _tmpEstimatedMinutesSaved;
+            _tmpEstimatedMinutesSaved = _cursor.getInt(_cursorIndexOfEstimatedMinutesSaved);
+            _result = new UsageDay(_tmpEpochDay,_tmpBlockedAttemptsCount,_tmpEstimatedMinutesSaved);
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Flow<UsageDay> observeByDay(final long epochDay) {
+    final String _sql = "SELECT * FROM usage_days WHERE epochDay = ?";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, epochDay);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"usage_days"}, new Callable<UsageDay>() {
+      @Override
+      @Nullable
+      public UsageDay call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfEpochDay = CursorUtil.getColumnIndexOrThrow(_cursor, "epochDay");
+          final int _cursorIndexOfBlockedAttemptsCount = CursorUtil.getColumnIndexOrThrow(_cursor, "blockedAttemptsCount");
+          final int _cursorIndexOfEstimatedMinutesSaved = CursorUtil.getColumnIndexOrThrow(_cursor, "estimatedMinutesSaved");
+          final UsageDay _result;
+          if (_cursor.moveToFirst()) {
+            final long _tmpEpochDay;
+            _tmpEpochDay = _cursor.getLong(_cursorIndexOfEpochDay);
+            final int _tmpBlockedAttemptsCount;
+            _tmpBlockedAttemptsCount = _cursor.getInt(_cursorIndexOfBlockedAttemptsCount);
+            final int _tmpEstimatedMinutesSaved;
+            _tmpEstimatedMinutesSaved = _cursor.getInt(_cursorIndexOfEstimatedMinutesSaved);
+            _result = new UsageDay(_tmpEpochDay,_tmpBlockedAttemptsCount,_tmpEstimatedMinutesSaved);
+          } else {
+            _result = null;
           }
           return _result;
         } finally {
