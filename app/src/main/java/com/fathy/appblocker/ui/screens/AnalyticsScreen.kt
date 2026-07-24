@@ -7,13 +7,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.fathy.appblocker.data.model.AppUsageRecord
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,16 +53,16 @@ fun AnalyticsScreen(
                 )
                 
                 LazyColumn(Modifier.fillMaxSize()) {
-                    items(records) { record ->
-                        val label = rememberAppLabel(context, record.packageName)
-                        val icon = rememberAppIcon(context, record.packageName)
+                    items(records, key = { it.packageName }) { record ->
+                        val label = remember(record.packageName) { getAppLabel(context, record.packageName) }
+                        val icon = remember(record.packageName) { getAppIcon(context, record.packageName) }
                         
                         ListItem(
                             headlineContent = { Text(label) },
                             supportingContent = {
                                 val minutes = record.usedMillis / 60_000
                                 val seconds = (record.usedMillis % 60_000) / 1000
-                                Text("${String.format("%02d:%02d", minutes, seconds)} total time")
+                                Text("${String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)} total time")
                             },
                             leadingContent = {
                                 AsyncImage(
@@ -78,8 +79,7 @@ fun AnalyticsScreen(
     }
 }
 
-@Composable
-private fun rememberAppLabel(context: android.content.Context, packageName: String): String {
+private fun getAppLabel(context: android.content.Context, packageName: String): String {
     return try {
         val pm = context.packageManager
         val info = pm.getApplicationInfo(packageName, 0)
@@ -89,8 +89,7 @@ private fun rememberAppLabel(context: android.content.Context, packageName: Stri
     }
 }
 
-@Composable
-private fun rememberAppIcon(context: android.content.Context, packageName: String): android.graphics.drawable.Drawable? {
+private fun getAppIcon(context: android.content.Context, packageName: String): android.graphics.drawable.Drawable? {
     return try {
         context.packageManager.getApplicationIcon(packageName)
     } catch (e: Exception) {

@@ -93,14 +93,14 @@ class AppBlockerRepository(
     suspend fun recordUsageToday() {
         val today = todayEpochDay()
         if (usageDayDao.get(today) == null) {
-            usageDayDao.insertIfAbsent(UsageDay(today))
+            usageDayDao.upsert(UsageDay(today))
         }
     }
 
     suspend fun recordBlockAttempt() {
         val today = todayEpochDay()
         val day = usageDayDao.get(today) ?: UsageDay(today)
-        usageDayDao.insertIfAbsent(day.copy(blockedAttemptsCount = day.blockedAttemptsCount + 1, estimatedMinutesSaved = day.estimatedMinutesSaved + 5)) // Assume 5 mins saved per block
+        usageDayDao.upsert(day.copy(blockedAttemptsCount = day.blockedAttemptsCount + 1, estimatedMinutesSaved = day.estimatedMinutesSaved + 5)) // Assume 5 mins saved per block
     }
 
     suspend fun addAppUsage(packageName: String, addMillis: Long) {

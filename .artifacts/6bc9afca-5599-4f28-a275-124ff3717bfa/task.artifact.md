@@ -1,22 +1,12 @@
-# Tasks - "Success & Motivation" Update
+# Tasks - Whitelist Fix & UI Refinement
 
-- [/] Data & Persistence
-    - [ ] Update `UsageDay` entity with stats
-    - [ ] Create `AppUsageRecord` entity for detailed analytics
-    - [ ] Update `AppDatabase` (Destructive migration to v4)
-    - [ ] Update `SettingsRepository` with Streak and Whitelist keys
-- [/] Background Service logic
-    - [ ] Implement Whitelist Mode in `UsageMonitorService`
-    - [ ] Implement total usage tracking for all apps
-    - [ ] Implement block attempt tracking
-- [/] Motivation & Overlay
-    - [ ] Create `MotivationalQuotes.kt`
-    - [ ] Update `OverlayManager` to display random quotes
-- [/] UI Updates
-    - [ ] Add Whitelist toggle to `HomeScreen`
-    - [ ] Add Streak and Impact cards to `ProfileScreen`
-    - [ ] Create `AnalyticsScreen` for usage details
+- [/] Logic & Service Fix
+    - [ ] Robust Whitelist blocking in `UsageMonitorService.kt`
+    - [ ] Add detailed logging for debugging blocking issues
+- [/] UI Refinement
+    - [ ] Remove "Iron Lock" toggle from `HomeScreen.kt`
+    - [ ] Always hide "Stop Session" button during active sessions
+    - [ ] Allow Free Custom Time (max 120m)
 - [ ] Verification
-    - [ ] Test analytics recording
-    - [ ] Test Whitelist focus mode
-    - [ ] Test Streak logic
+    - [ ] Verify Whitelist blocks YouTube and others correctly
+    - [ ] Verify 120m cap for free users

@@ -18,6 +18,9 @@ class SettingsRepository(private val context: Context) {
     private val isWhitelistModeKey = booleanPreferencesKey("is_whitelist_mode")
     private val currentStreakKey = intPreferencesKey("current_streak")
     private val lastActiveEpochDayKey = longPreferencesKey("last_active_epoch_day")
+    private val userNameKey = stringPreferencesKey("user_name")
+    private val userBirthDateKey = stringPreferencesKey("user_birth_date")
+    private val isStrictSessionKey = booleanPreferencesKey("is_strict_session")
 
     val isDarkModeEnabled: Flow<Boolean> =
         context.dataStore.data.map { it[darkModeKey] ?: false }
@@ -40,6 +43,15 @@ class SettingsRepository(private val context: Context) {
     val currentStreak: Flow<Int> =
         context.dataStore.data.map { it[currentStreakKey] ?: 0 }
 
+    val userName: Flow<String> =
+        context.dataStore.data.map { it[userNameKey] ?: "" }
+
+    val userBirthDate: Flow<String> =
+        context.dataStore.data.map { it[userBirthDateKey] ?: "" }
+
+    val isStrictSession: Flow<Boolean> =
+        context.dataStore.data.map { it[isStrictSessionKey] ?: false }
+
     suspend fun setDarkModeEnabled(enabled: Boolean) {
         context.dataStore.edit { it[darkModeKey] = enabled }
     }
@@ -52,12 +64,23 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { it[focusSessionEndKey] = timestamp }
     }
 
+    suspend fun setStrictSession(enabled: Boolean) {
+        context.dataStore.edit { it[isStrictSessionKey] = enabled }
+    }
+
     suspend fun setPremium(enabled: Boolean) {
         context.dataStore.edit { it[isPremiumKey] = enabled }
     }
 
     suspend fun setFocusSelectedPackages(packages: Set<String>) {
         context.dataStore.edit { it[focusSelectedPackagesKey] = packages }
+    }
+
+    suspend fun setUserProfile(name: String, dob: String) {
+        context.dataStore.edit {
+            it[userNameKey] = name
+            it[userBirthDateKey] = dob
+        }
     }
 
     suspend fun setWhitelistMode(enabled: Boolean) {

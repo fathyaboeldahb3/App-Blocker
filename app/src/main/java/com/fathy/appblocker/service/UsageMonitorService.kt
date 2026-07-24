@@ -66,7 +66,7 @@ class UsageMonitorService : Service() {
     private var analyticsSessionStart = 0L
 
     companion object {
-        private const val TICK_INTERVAL_MS = 1_000L
+        private const val TICK_INTERVAL_MS = 500L
         private const val LOOKBACK_WINDOW_MS = 30_000L // Larger window for robustness
         private const val NOTIFICATION_CHANNEL_ID = "usage_monitor_channel"
         private const val NOTIFICATION_ID = 1001
@@ -120,6 +120,11 @@ class UsageMonitorService : Service() {
                 if (trackingActive) {
                     stopTracking()
                 }
+                // Fix: Flush analytics when entering system/ignored app
+                if (analyticsTrackedPackage != null) {
+                    flushAnalytics()
+                    analyticsTrackedPackage = null
+                }
                 continue
             }
 
@@ -148,7 +153,7 @@ class UsageMonitorService : Service() {
         }
     }
 
-    /** Finds the package of the most recent MOVE_TO_FOREGROUND event in the lookback window. */
+    /** Finds the package of the most recent foreground event in the lookback window. */
     private fun getForegroundApp(usm: UsageStatsManager): String? {
         val now = System.currentTimeMillis()
         val events = usm.queryEvents(now - LOOKBACK_WINDOW_MS, now)
@@ -158,7 +163,8 @@ class UsageMonitorService : Service() {
         
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) {
+            if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND || 
+                event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
                 if (event.timeStamp >= maxTime) {
                     maxTime = event.timeStamp
                     latestPackage = event.packageName
@@ -178,6 +184,9 @@ class UsageMonitorService : Service() {
         trackedPackage = newPackage
         trackingActive = false
         
+        // DEBUG LOGGING
+        android.util.Log.d("UsageMonitor", "Switch to: $newPackage")
+
         // Update Streak whenever any tracked activity happens
         settingsRepository.updateStreak()
 
@@ -187,13 +196,19 @@ class UsageMonitorService : Service() {
             val selected = settingsRepository.focusSelectedPackages.first()
             val isWhitelist = settingsRepository.isWhitelistMode.first()
             
+            // LOG Selection
+            android.util.Log.d("UsageMonitor", "Focus Active. Whitelist: $isWhitelist. Selected: $selected")
+            
             val shouldBlock = if (isWhitelist) {
-                newPackage !in selected // Block everything EXCEPT selected
+                // BUG FIX: Ensure newPackage is fully trimmed and normalized
+                val normalizedPkg = newPackage.trim()
+                !selected.contains(normalizedPkg)
             } else {
-                newPackage in selected // Block only selected
+                selected.contains(newPackage.trim())
             }
 
             if (shouldBlock) {
+                android.util.Log.d("UsageMonitor", "BLOCKING: $newPackage")
                 repository.recordBlockAttempt()
                 val record = repository.getFreshRecord(newPackage)
                 val label = record?.appLabel ?: getAppLabel(newPackage)

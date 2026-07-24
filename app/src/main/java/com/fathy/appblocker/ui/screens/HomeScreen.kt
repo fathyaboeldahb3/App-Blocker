@@ -224,26 +224,23 @@ private fun FocusModeCard(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Settings are locked to help you focus.",
+                    "Session is active. Timer cannot be stopped until it's finished.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.error
                 )
-            } else {
-                Text("Select apps to block immediately for deep work.")
                 
-                var showUpsell by remember { mutableStateOf(false) }
-
+                // Stop button is REMOVED to ensure commitment
+            } else {
+                Text("Lock up to 3 apps immediately for a deep work session.")
+                
+                Spacer(Modifier.height(8.dp))
+                
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Whitelist Mode", style = MaterialTheme.typography.labelMedium)
-                            if (!isPremium) {
-                                Icon(Icons.Default.Lock, null, modifier = Modifier.size(12.dp).padding(start = 4.dp))
-                            }
-                        }
+                        Text("Whitelist Mode", style = MaterialTheme.typography.labelMedium)
                         Text(
                             "Block EVERYTHING except selected apps.", 
                             style = MaterialTheme.typography.labelSmall,
@@ -252,10 +249,7 @@ private fun FocusModeCard(
                     }
                     Switch(
                         checked = isWhitelistMode, 
-                        onCheckedChange = { 
-                            if (isPremium) onToggleWhitelist(it) 
-                            else showUpsell = true
-                        }
+                        onCheckedChange = onToggleWhitelist
                     )
                 }
 
@@ -320,27 +314,17 @@ private fun FocusModeCard(
                             enabled = selectedPackages.isNotEmpty()
                         )
                     }
-                    // Premium Custom Time
+                    // Custom Time (Available for everyone up to 120m)
                     var showUpsell by remember { mutableStateOf(false) }
                     var showCustomDialog by remember { mutableStateOf(false) }
 
                     AssistChip(
                         onClick = { 
-                            if (isPremium) {
-                                showCustomDialog = true
-                            } else {
-                                showUpsell = true
-                            }
+                            showCustomDialog = true
                         },
-                        enabled = selectedPackages.isNotEmpty() || !isPremium,
+                        enabled = selectedPackages.isNotEmpty(),
                         label = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Custom")
-                                if (!isPremium) {
-                                    Spacer(Modifier.width(4.dp))
-                                    Icon(Icons.Default.Lock, null, modifier = Modifier.size(12.dp))
-                                }
-                            }
+                            Text("Custom")
                         }
                     )
                     
@@ -354,14 +338,14 @@ private fun FocusModeCard(
                         )
                     }
                     
-                    if (isPremium && showCustomDialog) {
+                    if (showCustomDialog) {
                         var customMins by remember { mutableStateOf("") }
                         AlertDialog(
                             onDismissRequest = { showCustomDialog = false },
                             title = { Text("Custom Focus Duration") },
                             text = {
                                 Column {
-                                    Text("Max 120 minutes", style = MaterialTheme.typography.bodySmall)
+                                    Text("Free users can set up to 120 minutes.", style = MaterialTheme.typography.bodySmall)
                                     OutlinedTextField(
                                         value = customMins,
                                         onValueChange = { customMins = it.filter { c -> c.isDigit() } },
@@ -372,7 +356,11 @@ private fun FocusModeCard(
                             confirmButton = {
                                 TextButton(onClick = {
                                     val mins = customMins.toIntOrNull() ?: 0
-                                    onStart(mins.coerceAtMost(120))
+                                    if (mins > 120 && !isPremium) {
+                                        showUpsell = true
+                                    } else if (mins > 0) {
+                                        onStart(mins)
+                                    }
                                     showCustomDialog = false
                                 }) { Text("Start") }
                             }

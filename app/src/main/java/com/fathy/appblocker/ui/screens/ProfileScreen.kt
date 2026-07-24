@@ -3,8 +3,8 @@ package com.fathy.appblocker.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.automirrored.filled.Help
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,6 +19,7 @@ import com.fathy.appblocker.data.model.UsageDay
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
+    userName: String,
     usageDaysCount: Int,
     currentStreak: Int,
     todayStats: UsageDay?,
@@ -27,6 +28,7 @@ fun ProfileScreen(
     onDarkModeChanged: (Boolean) -> Unit,
     onPremiumChanged: (Boolean) -> Unit,
     onOpenAnalytics: () -> Unit,
+    onResetOnboarding: () -> Unit,
     onBack: () -> Unit
 ) {
     Scaffold(
@@ -47,6 +49,33 @@ fun ProfileScreen(
                 .padding(16.dp)
                 .fillMaxWidth()
         ) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Default.Person, null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(16.dp))
+                    Column {
+                        Text(
+                            if (userName.isNotBlank()) userName else "Guest User",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "Productivity Master",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
+
             Card(Modifier.fillMaxWidth()) {
                 Row(
                     Modifier
@@ -108,6 +137,17 @@ fun ProfileScreen(
                 Icon(Icons.Default.Info, null)
                 Spacer(Modifier.width(8.dp))
                 Text("Detailed Usage Analytics")
+            }
+            
+            Spacer(Modifier.height(8.dp))
+            
+            OutlinedButton(
+                onClick = onResetOnboarding,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Help, null)
+                Spacer(Modifier.width(8.dp))
+                Text("Re-watch App Guide")
             }
 
             Spacer(Modifier.height(24.dp))
@@ -236,14 +276,16 @@ private fun PremiumCheckoutDialog(
             }
         },
         confirmButton = {
-            Column {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Button(
                     onClick = onConfirm,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Pay with Google Play")
                 }
+                
                 Spacer(Modifier.height(8.dp))
+
                 // ADDED: Test button for local development
                 OutlinedButton(
                     onClick = { 
@@ -255,11 +297,15 @@ private fun PremiumCheckoutDialog(
                 ) {
                     Text("Skip to Success (Debug Only)", style = MaterialTheme.typography.labelSmall)
                 }
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text("Cancel")
+
+                Spacer(Modifier.height(8.dp))
+                
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Cancel")
+                }
             }
         }
     )

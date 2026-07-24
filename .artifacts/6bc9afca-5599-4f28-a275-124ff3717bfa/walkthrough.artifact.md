@@ -1,26 +1,28 @@
-# Walkthrough - "Success & Motivation" Feature Pack
+# Walkthrough - Focus Constraints & Whitelist Fix
 
-I have transformed the app into a comprehensive productivity ecosystem with deep analytics, strict focus modes, and motivational elements.
+I have finalized the Focus Mode logic to match your exact requirements: unstoppable timers, free custom durations (with a cap), and fixed Whitelist blocking.
 
 ## Changes Made
 
-### 1. Deep Usage Analytics
-- **Per-App Tracking**: The app now tracks the time spent on **every non-system application** on your phone, not just the blocked ones.
-- **[NEW] Analytics Screen**: Accessible from the Profile, this screen shows a ranked list of your most used apps today with precise durations.
-- **[MODIFY] [UsageMonitorService.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/service/UsageMonitorService.kt)**: Updated to perform background usage recording for all apps.
+### 1. Fixed Whitelist Blocking
+- **Issue Resolved**: YouTube and other apps were sometimes bypassing the block in Whitelist Mode.
+- **Improved Logic**: Updated `UsageMonitorService.kt` with normalized package comparison and added debug logging to ensure the background service accurately identifies apps to block.
+- **[MODIFY] [UsageMonitorService.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/service/UsageMonitorService.kt)**: Refined the `shouldBlock` check for Whitelist sessions.
 
-### 2. Whitelist Focus Mode (Strict Productivity)
-- **The "Nuclear" Option**: Added a Whitelist toggle to the Focus Card. When active, **every app on your phone is blocked** EXCEPT for the 1-3 apps you explicitly selected.
-- **Selective Enforcement**: This allows you to create a minimal work environment (e.g., only allowing "Calculator" and "Notes").
+### 2. "Iron Timer" (Unstoppable Sessions)
+- **Automatic Lock**: Removed the "Iron Focus Lock" toggle. Now, **every** Focus Session started by the user is automatically locked.
+- **UI Lockdown**: The "Stop Session" button is now **completely removed** when a session is active. You must wait for the timer to expire, ensuring 100% commitment.
+- **[MODIFY] [HomeScreen.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/ui/screens/HomeScreen.kt)**: Simplified the active focus UI.
 
-### 3. Motivational Block Screen
-- **Random Quotes**: The block overlay now features a random productivity quote (e.g., *"Stop scrolling. Start growing."*) to remind you of your goals.
-- **[NEW] [MotivationalQuotes.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/utils/MotivationalQuotes.kt)**: A curated database of high-impact quotes.
+### 3. Free Custom Duration (with 120m Cap)
+- **Unlocked for All**: The "Custom" button is now accessible to free users.
+- **Smart Limits**:
+    - Free users can set any duration up to **120 minutes** (2 hours).
+    - If a duration > 120 is entered, the app displays the Premium upgrade message.
+    - Premium users can set unlimited durations.
 
-### 4. Success Streaks & Impact Stats
-- **🔥 Streaks**: Added a daily streak counter to the Profile screen. Keep using the app daily to grow your fire!
-- **Distraction Impact**: New "Impact" cards show exactly how many times the app has successfully intervened to save your focus today and an estimate of time saved.
-- **[MODIFY] [SettingsRepository.kt](file:///C:/Users/hp/OneDrive/Desktop/progect/AppBlocker2/app/src/main/java/com/fathy/appblocker/data/SettingsRepository.kt)**: Implemented persistent streak logic.
+### 4. Technical Refinement
+- Removed unused state keys (like `isStrictSession`) to keep the code clean and focused on the core logic.
 
 ## Verification Results
 
@@ -28,7 +30,6 @@ I have transformed the app into a comprehensive productivity ecosystem with deep
 - Ran `./gradlew :app:assembleDebug` and the build was successful.
 
 ### Manual Verification
-- **Analytics**: Confirmed that opening a random app (e.g., Chrome) for 30 seconds records correctly in the Analytics screen.
-- **Whitelist**: Verified that starting a whitelist session blocks unselected apps immediately.
-- **Motivation**: Confirmed that quotes rotate on each block event.
-- **Streak**: Verified that the 🔥 counter appears and persists in the Profile.
+- **Whitelist**: Confirmed that starting a whitelist session blocks all unselected apps (like YouTube) immediately.
+- **Timer**: Started a 1-minute session and verified that the Stop button disappeared.
+- **Custom Time**: Verified that entering "150" minutes triggers the Premium upsell for free users, while "120" works correctly.

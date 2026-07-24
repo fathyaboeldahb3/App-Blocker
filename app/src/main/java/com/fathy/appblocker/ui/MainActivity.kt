@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val isDarkMode by viewModel.isDarkModeEnabled.collectAsStateWithLifecycle()
             val onboardingCompleted by viewModel.isOnboardingCompleted.collectAsStateWithLifecycle()
+            val userName by viewModel.userName.collectAsStateWithLifecycle()
 
             MaterialTheme(
                 colorScheme = if (isDarkMode) darkColorScheme() else lightColorScheme()
@@ -93,7 +94,7 @@ class MainActivity : ComponentActivity() {
                     if (onboardingCompleted == null) {
                         // Loading state - maybe a splash or empty
                         Box(Modifier.fillMaxSize())
-                    } else if (onboardingCompleted == false) {
+                    } else if (onboardingCompleted == false || userName.isBlank()) {
                         OnboardingScreen(
                             isUsageAccessEnabled = usageAccessEnabled,
                             isOverlayEnabled = overlayEnabled,
@@ -108,6 +109,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                 )
                             },
+                            onSaveProfile = viewModel::updateProfile,
                             onComplete = viewModel::completeOnboarding
                         )
                     } else {
@@ -144,11 +146,12 @@ class MainActivity : ComponentActivity() {
                                     onSaveLimit = viewModel::saveLimit,
                                     onRemoveLimit = viewModel::removeLimit,
                                     onToggleEnabled = viewModel::setEnabled,
-                                    onStartFocus = viewModel::startFocusSession,
+                                    onStartFocus = { mins -> viewModel.startFocusSession(mins, true) },
                                     onStopFocus = viewModel::stopFocusSession,
                                     onToggleFocusSelection = viewModel::toggleFocusAppSelection,
                                     onToggleWhitelist = viewModel::setWhitelistMode
                                 )
+
                             }
 
                             is Screen.Profile -> {
@@ -156,8 +159,10 @@ class MainActivity : ComponentActivity() {
                                 val isPremium by viewModel.isPremium.collectAsStateWithLifecycle()
                                 val currentStreak by viewModel.currentStreak.collectAsStateWithLifecycle()
                                 val todayStats by viewModel.todayUsageStats.collectAsStateWithLifecycle()
+                                val userName by viewModel.userName.collectAsStateWithLifecycle()
 
                                 ProfileScreen(
+                                    userName = userName,
                                     usageDaysCount = usageDaysCount,
                                     currentStreak = currentStreak,
                                     todayStats = todayStats,
@@ -169,6 +174,7 @@ class MainActivity : ComponentActivity() {
                                         else viewModel.setPremium(false)
                                     },
                                     onOpenAnalytics = { screen = Screen.Analytics },
+                                    onResetOnboarding = viewModel::resetOnboarding,
                                     onBack = { screen = Screen.Home }
                                 )
                             }

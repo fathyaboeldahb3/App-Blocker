@@ -5,7 +5,9 @@ import android.os.CancellationSignal;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.room.CoroutinesRoom;
+import androidx.room.EntityDeletionOrUpdateAdapter;
 import androidx.room.EntityInsertionAdapter;
+import androidx.room.EntityUpsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
 import androidx.room.util.CursorUtil;
@@ -32,15 +34,15 @@ import kotlinx.coroutines.flow.Flow;
 public final class UsageDayDao_Impl implements UsageDayDao {
   private final RoomDatabase __db;
 
-  private final EntityInsertionAdapter<UsageDay> __insertionAdapterOfUsageDay;
+  private final EntityUpsertionAdapter<UsageDay> __upsertionAdapterOfUsageDay;
 
   public UsageDayDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
-    this.__insertionAdapterOfUsageDay = new EntityInsertionAdapter<UsageDay>(__db) {
+    this.__upsertionAdapterOfUsageDay = new EntityUpsertionAdapter<UsageDay>(new EntityInsertionAdapter<UsageDay>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `usage_days` (`epochDay`,`blockedAttemptsCount`,`estimatedMinutesSaved`) VALUES (?,?,?)";
+        return "INSERT INTO `usage_days` (`epochDay`,`blockedAttemptsCount`,`estimatedMinutesSaved`) VALUES (?,?,?)";
       }
 
       @Override
@@ -50,18 +52,33 @@ public final class UsageDayDao_Impl implements UsageDayDao {
         statement.bindLong(2, entity.getBlockedAttemptsCount());
         statement.bindLong(3, entity.getEstimatedMinutesSaved());
       }
-    };
+    }, new EntityDeletionOrUpdateAdapter<UsageDay>(__db) {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "UPDATE `usage_days` SET `epochDay` = ?,`blockedAttemptsCount` = ?,`estimatedMinutesSaved` = ? WHERE `epochDay` = ?";
+      }
+
+      @Override
+      protected void bind(@NonNull final SupportSQLiteStatement statement,
+          @NonNull final UsageDay entity) {
+        statement.bindLong(1, entity.getEpochDay());
+        statement.bindLong(2, entity.getBlockedAttemptsCount());
+        statement.bindLong(3, entity.getEstimatedMinutesSaved());
+        statement.bindLong(4, entity.getEpochDay());
+      }
+    });
   }
 
   @Override
-  public Object insertIfAbsent(final UsageDay day, final Continuation<? super Unit> $completion) {
+  public Object upsert(final UsageDay day, final Continuation<? super Unit> $completion) {
     return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
       @Override
       @NonNull
       public Unit call() throws Exception {
         __db.beginTransaction();
         try {
-          __insertionAdapterOfUsageDay.insert(day);
+          __upsertionAdapterOfUsageDay.upsert(day);
           __db.setTransactionSuccessful();
           return Unit.INSTANCE;
         } finally {

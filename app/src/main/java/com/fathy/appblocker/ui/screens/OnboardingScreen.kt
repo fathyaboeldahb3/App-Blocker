@@ -1,9 +1,11 @@
 package com.fathy.appblocker.ui.screens
 
 import androidx.compose.animation.*
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
@@ -11,9 +13,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import java.util.Calendar
 
 @Composable
 fun OnboardingScreen(
@@ -21,9 +25,12 @@ fun OnboardingScreen(
     isOverlayEnabled: Boolean,
     onRequestUsageAccess: () -> Unit,
     onRequestOverlay: () -> Unit,
+    onSaveProfile: (String, String) -> Unit,
     onComplete: () -> Unit
 ) {
-    var currentStep by remember { mutableIntStateOf(1) }
+    var currentStep by remember { mutableIntStateOf(0) }
+    var name by remember { mutableStateOf("") }
+    var dob by remember { mutableStateOf("") }
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -41,9 +48,19 @@ fun OnboardingScreen(
                 label = "OnboardingStep"
             ) { step ->
                 when (step) {
+                    0 -> ProfileSetupStep(
+                        name = name,
+                        dob = dob,
+                        onNameChange = { name = it },
+                        onDobChange = { dob = it },
+                        onNext = { 
+                            onSaveProfile(name, dob)
+                            currentStep = 1 
+                        }
+                    )
                     1 -> OnboardingStep(
                         title = "Welcome to App Blocker",
-                        description = "Take control of your digital life. Our \"Commitment Mode\" ensures you stick to your goals by locking limits until the next day.",
+                        description = "Hi $name! Take control of your digital life. Our \"Commitment Mode\" ensures you stick to your goals.",
                         icon = Icons.Default.Lock,
                         buttonText = "Next",
                         onButtonClick = { currentStep = 2 }
@@ -70,6 +87,66 @@ fun OnboardingScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ProfileSetupStep(
+    name: String,
+    dob: String,
+    onNameChange: (String) -> Unit,
+    onDobChange: (String) -> Unit,
+    onNext: () -> Unit
+) {
+    val context = LocalContext.current
+    
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(Icons.Default.Edit, null, modifier = Modifier.size(100.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(32.dp))
+        Text("Setup Your Profile", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(24.dp))
+        
+        OutlinedTextField(
+            value = name,
+            onValueChange = onNameChange,
+            label = { Text("Full Name") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
+        
+        Spacer(Modifier.height(16.dp))
+        
+        OutlinedTextField(
+            value = dob,
+            onValueChange = { /* Read only */ },
+            label = { Text("Birth Date") },
+            modifier = Modifier.fillMaxWidth().clickable {
+                val calendar = Calendar.getInstance()
+                android.app.DatePickerDialog(
+                    context,
+                    { _, year, month, day -> onDobChange("$day/${month + 1}/$year") },
+                    calendar.get(Calendar.YEAR),
+                    calendar.get(Calendar.MONTH),
+                    calendar.get(Calendar.DAY_OF_MONTH)
+                ).show()
+            },
+            enabled = false,
+            colors = OutlinedTextFieldDefaults.colors(
+                disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                disabledBorderColor = MaterialTheme.colorScheme.outline,
+                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        )
+        
+        Spacer(Modifier.height(48.dp))
+        
+        Button(
+            onClick = onNext,
+            enabled = name.isNotBlank() && dob.isNotBlank(),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Next")
         }
     }
 }

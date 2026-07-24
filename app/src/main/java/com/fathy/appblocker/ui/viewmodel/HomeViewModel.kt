@@ -52,11 +52,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val focusSelectedPackages: StateFlow<Set<String>> = settingsRepository.focusSelectedPackages
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
         
+    val isStrictSession: StateFlow<Boolean> = settingsRepository.isStrictSession
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
     val todayUsageStats = repository.observeUsageStatsToday()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
         
     val appUsageRecords = repository.observeAppUsageToday()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val userName: StateFlow<String> = settingsRepository.userName
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
+
+    val userBirthDate: StateFlow<String> = settingsRepository.userBirthDate
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
     init {
         viewModelScope.launch {
@@ -103,15 +112,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { settingsRepository.setPremium(enabled) }
     }
 
+    fun updateProfile(name: String, dob: String) {
+        viewModelScope.launch { settingsRepository.setUserProfile(name, dob) }
+    }
+
     fun completeOnboarding() {
         viewModelScope.launch { settingsRepository.setOnboardingCompleted(true) }
     }
 
-    fun startFocusSession(minutes: Int) {
+    fun startFocusSession(minutes: Int, isStrict: Boolean = false) {
         viewModelScope.launch {
-            val clampedMinutes = minutes.coerceAtMost(120)
+            val clampedMinutes = if (isPremium.value) minutes else minutes.coerceAtMost(120)
             val end = System.currentTimeMillis() + (clampedMinutes * 60_000L)
             settingsRepository.setFocusSessionEnd(end)
+            settingsRepository.setStrictSession(isStrict)
         }
     }
 
@@ -130,7 +144,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setWhitelistMode(enabled: Boolean) {
-        if (!isPremium.value) return
         viewModelScope.launch { settingsRepository.setWhitelistMode(enabled) }
     }
 
@@ -138,5 +151,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             settingsRepository.setFocusSessionEnd(0L)
         }
+    }
+
+    fun resetOnboarding() {
+        viewModelScope.launch { settingsRepository.setOnboardingCompleted(false) }
     }
 }

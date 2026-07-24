@@ -12,8 +12,9 @@ I’m excited to share my latest project: **App Blocker 2.0**. Unlike standard a
 
 ### Key Features:
 *   🔒 **Commitment Mode**: Administrative controls (delete/disable) are hidden once a limit is set, preventing impulsive bypassing.
+*   ⛓️ **Iron Focus Lock**: A "no-escape" mode for focus sessions. Once started, the timer cannot be stopped until it expires.
 *   📊 **Deep Analytics**: Tracks time spent on **every app** on your phone. Identify your biggest time-wasters with detailed daily reports.
-*   ⚪ **Whitelist Focus Mode**: A strict focus mode where only your selected apps are allowed. Everything else is blocked automatically.
+*   ⚪ **Whitelist Focus Mode**: A strict focus mode where only your selected apps (up to 3 for free) are allowed. Everything else is blocked automatically.
 *   🔥 **Success Streaks**: Stay motivated with daily streaks and badges for consistency.
 *   💡 **Motivational Triggers**: The block screen features high-impact productivity quotes to encourage focus.
 *   💎 **Premium Tier**: Includes unlimited app limits, custom focus session durations, and Whitelist mode.

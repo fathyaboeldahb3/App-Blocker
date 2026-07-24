@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface UsageDayDao {
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertIfAbsent(day: UsageDay)
+    @Upsert
+    suspend fun upsert(day: UsageDay)
 
     @Query("SELECT COUNT(*) FROM usage_days")
     fun observeCount(): Flow<Int>
