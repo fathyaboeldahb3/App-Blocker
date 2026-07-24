@@ -10,7 +10,7 @@
 
 ## 📥 Download APK
 You can download the latest version of the app here:
-> [**Download AppBlocker.apk**](YOUR_DIRECT_LINK_HERE)
+> [**Download AppBlocker.apk**](https://github.com/fathyaboeldahb3/App-Blocker/releases/download/v2.0/app-debug.apk)
 > *(Note: You may need to allow "Install from Unknown Sources" on your device)*
 
 ---
