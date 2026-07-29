@@ -85,10 +85,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
 
-        if (!isPremium.value && _blockedApps.value.size >= 3 && existing == null) {
-            // Free limit reached
-            return
-        }
         viewModelScope.launch {
             repository.addOrUpdateApp(packageName, label, minutes, isLocked, resetDaily)
         }
@@ -122,8 +118,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startFocusSession(minutes: Int, isStrict: Boolean = false) {
         viewModelScope.launch {
-            val clampedMinutes = if (isPremium.value) minutes else minutes.coerceAtMost(120)
-            val end = System.currentTimeMillis() + (clampedMinutes * 60_000L)
+            val end = System.currentTimeMillis() + (minutes * 60_000L)
             settingsRepository.setFocusSessionEnd(end)
             settingsRepository.setStrictSession(isStrict)
         }
@@ -134,9 +129,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (current.contains(packageName)) {
             current.remove(packageName)
         } else {
-            if (current.size < 3 || isPremium.value) {
-                current.add(packageName)
-            }
+            current.add(packageName)
         }
         viewModelScope.launch {
             settingsRepository.setFocusSelectedPackages(current)

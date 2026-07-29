@@ -28,8 +28,7 @@ class SettingsRepository(private val context: Context) {
     val isOnboardingCompleted: Flow<Boolean> =
         context.dataStore.data.map { it[onboardingCompletedKey] ?: false }
 
-    val isPremium: Flow<Boolean> =
-        context.dataStore.data.map { it[isPremiumKey] ?: false }
+    val isPremium: Flow<Boolean> = kotlinx.coroutines.flow.flowOf(true)
 
     val focusSessionEndTimestamp: Flow<Long> =
         context.dataStore.data.map { it[focusSessionEndKey] ?: 0L }

@@ -19,8 +19,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.lifecycleScope
-import com.fathy.appblocker.billing.BillingManager
 import com.fathy.appblocker.service.UsageMonitorService
 import com.fathy.appblocker.ui.screens.AnalyticsScreen
 import com.fathy.appblocker.ui.screens.HomeScreen
@@ -28,7 +26,6 @@ import com.fathy.appblocker.ui.screens.OnboardingScreen
 import com.fathy.appblocker.ui.screens.ProfileScreen
 import com.fathy.appblocker.ui.viewmodel.HomeViewModel
 import com.fathy.appblocker.utils.PermissionHelper
-import kotlinx.coroutines.launch
 
 private sealed class Screen {
     data object Home : Screen()
@@ -39,20 +36,10 @@ private sealed class Screen {
 class MainActivity : ComponentActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
-    private lateinit var billingManager: BillingManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        billingManager = BillingManager(this)
-        
-        // Sync real billing state to ViewModel
-        lifecycleScope.launch {
-            billingManager.isPremium.collect {
-                if (it) viewModel.setPremium(true)
-            }
-        }
-
         setContent {
             val isDarkMode by viewModel.isDarkModeEnabled.collectAsStateWithLifecycle()
             val onboardingCompleted by viewModel.isOnboardingCompleted.collectAsStateWithLifecycle()
@@ -156,7 +143,6 @@ class MainActivity : ComponentActivity() {
 
                             is Screen.Profile -> {
                                 val usageDaysCount by viewModel.usageDaysCount.collectAsStateWithLifecycle()
-                                val isPremium by viewModel.isPremium.collectAsStateWithLifecycle()
                                 val currentStreak by viewModel.currentStreak.collectAsStateWithLifecycle()
                                 val todayStats by viewModel.todayUsageStats.collectAsStateWithLifecycle()
                                 val userName by viewModel.userName.collectAsStateWithLifecycle()
@@ -167,12 +153,7 @@ class MainActivity : ComponentActivity() {
                                     currentStreak = currentStreak,
                                     todayStats = todayStats,
                                     isDarkModeEnabled = isDarkMode,
-                                    isPremium = isPremium,
                                     onDarkModeChanged = viewModel::setDarkMode,
-                                    onPremiumChanged = {
-                                        if (it) billingManager.launchPurchaseFlow(this@MainActivity)
-                                        else viewModel.setPremium(false)
-                                    },
                                     onOpenAnalytics = { screen = Screen.Analytics },
                                     onResetOnboarding = viewModel::resetOnboarding,
                                     onBack = { screen = Screen.Home }

@@ -12,7 +12,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -105,20 +104,6 @@ fun HomeScreen(
                 onNavigateToProfile = onOpenProfile,
                 onToggleWhitelist = onToggleWhitelist
             )
-
-            if (!isPremium && blockedApps.size >= 3) {
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
-                ) {
-                    Text(
-                        "You reached the 3-app limit. Upgrade to Premium for more!",
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
 
             if (blockedApps.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -255,7 +240,7 @@ private fun FocusModeCard(
 
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Selected apps (${selectedPackages.size}${if (isPremium) "" else "/3"}):", 
+                    "Selected apps (${selectedPackages.size}):", 
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
@@ -285,7 +270,6 @@ private fun FocusModeCard(
                     var showPicker by remember { mutableStateOf(false) }
                     AssistChip(
                         onClick = { showPicker = true },
-                        enabled = selectedPackages.size < 3,
                         label = { Text("Add App") },
                         leadingIcon = { Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp)) }
                     )
@@ -314,8 +298,7 @@ private fun FocusModeCard(
                             enabled = selectedPackages.isNotEmpty()
                         )
                     }
-                    // Custom Time (Available for everyone up to 120m)
-                    var showUpsell by remember { mutableStateOf(false) }
+                    // Custom Time (Available for everyone)
                     var showCustomDialog by remember { mutableStateOf(false) }
 
                     AssistChip(
@@ -328,16 +311,6 @@ private fun FocusModeCard(
                         }
                     )
                     
-                    if (showUpsell) {
-                        PremiumUpsellDialog(
-                            onDismiss = { showUpsell = false },
-                            onUpgrade = {
-                                showUpsell = false
-                                onNavigateToProfile()
-                            }
-                        )
-                    }
-                    
                     if (showCustomDialog) {
                         var customMins by remember { mutableStateOf("") }
                         AlertDialog(
@@ -345,7 +318,6 @@ private fun FocusModeCard(
                             title = { Text("Custom Focus Duration") },
                             text = {
                                 Column {
-                                    Text("Free users can set up to 120 minutes.", style = MaterialTheme.typography.bodySmall)
                                     OutlinedTextField(
                                         value = customMins,
                                         onValueChange = { customMins = it.filter { c -> c.isDigit() } },
@@ -356,9 +328,7 @@ private fun FocusModeCard(
                             confirmButton = {
                                 TextButton(onClick = {
                                     val mins = customMins.toIntOrNull() ?: 0
-                                    if (mins > 120 && !isPremium) {
-                                        showUpsell = true
-                                    } else if (mins > 0) {
+                                    if (mins > 0) {
                                         onStart(mins)
                                     }
                                     showCustomDialog = false
@@ -370,42 +340,6 @@ private fun FocusModeCard(
             }
         }
     }
-}
-
-@Composable
-private fun PremiumUpsellDialog(
-    onDismiss: () -> Unit,
-    onUpgrade: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Star, null, tint = Color(0xFFFFD700))
-                Spacer(Modifier.width(8.dp))
-                Text("Unlock Premium Features")
-            }
-        },
-        text = {
-            Column {
-                Text("Upgrade to Premium to unlock full control:")
-                Spacer(Modifier.height(8.dp))
-                Text("• Set any custom focus duration")
-                Text("• Block unlimited apps (Beyond 3)")
-                Text("• Advanced usage statistics")
-            }
-        },
-        confirmButton = {
-            Button(onClick = onUpgrade) {
-                Text("Go to Profile to Upgrade")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Maybe Later")
-            }
-        }
-    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

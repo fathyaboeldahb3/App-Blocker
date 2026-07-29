@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 import com.fathy.appblocker.data.model.UsageDay
@@ -24,9 +23,7 @@ fun ProfileScreen(
     currentStreak: Int,
     todayStats: UsageDay?,
     isDarkModeEnabled: Boolean,
-    isPremium: Boolean,
     onDarkModeChanged: (Boolean) -> Unit,
-    onPremiumChanged: (Boolean) -> Unit,
     onOpenAnalytics: () -> Unit,
     onResetOnboarding: () -> Unit,
     onBack: () -> Unit
@@ -179,12 +176,9 @@ fun ProfileScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (isPremium) MaterialTheme.colorScheme.primaryContainer 
-                                     else MaterialTheme.colorScheme.surfaceVariant
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
                 )
             ) {
-                var showCheckout by remember { mutableStateOf(false) }
-
                 Column(Modifier.padding(16.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -193,120 +187,24 @@ fun ProfileScreen(
                         Icon(
                             Icons.Default.Star,
                             contentDescription = null,
-                            tint = if (isPremium) Color(0xFFFFD700) else LocalContentColor.current,
+                            tint = Color(0xFFFFD700),
                             modifier = Modifier.size(32.dp)
                         )
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
-                                if (isPremium) "Premium Member 👑" else "Free Version 💎",
+                                "Premium Version (Gift) 👑",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                if (isPremium) "Unlimited access activated." else "Unlock all professional features.",
+                                "All features are unlocked for you.",
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
                     }
-                    
-                    if (!isPremium) {
-                        Spacer(Modifier.height(16.dp))
-                        Button(
-                            onClick = { showCheckout = true },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = MaterialTheme.shapes.medium
-                        ) {
-                            Text("Activate Premium")
-                        }
-                    } else {
-                        Spacer(Modifier.height(12.dp))
-                        OutlinedButton(
-                            onClick = { onPremiumChanged(false) },
-                            modifier = Modifier.fillMaxWidth(),
-                            border = null
-                        ) {
-                            Text("Deactivate License", color = MaterialTheme.colorScheme.error)
-                        }
-                    }
-                }
-
-                if (showCheckout) {
-                    PremiumCheckoutDialog(
-                        onDismiss = { showCheckout = false },
-                        onConfirm = {
-                            onPremiumChanged(true)
-                            showCheckout = false
-                        }
-                    )
                 }
             }
         }
     }
-}
-
-@Composable
-private fun PremiumCheckoutDialog(
-    onDismiss: () -> Unit,
-    onConfirm: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Star, null, tint = Color(0xFFFFD700), modifier = Modifier.size(48.dp))
-                Spacer(Modifier.height(8.dp))
-                Text("App Blocker Premium", textAlign = TextAlign.Center)
-            }
-        },
-        text = {
-            Column {
-                Text("💎 Unlimited app limits (Beyond 3)", style = MaterialTheme.typography.bodyMedium)
-                Text("⏳ Custom focus session durations", style = MaterialTheme.typography.bodyMedium)
-                Text("📈 Advanced usage statistics", style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    "Price: $4.99 / Lifetime", 
-                    fontWeight = FontWeight.Bold, 
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
-                )
-            }
-        },
-        confirmButton = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Button(
-                    onClick = onConfirm,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Pay with Google Play")
-                }
-                
-                Spacer(Modifier.height(8.dp))
-
-                // ADDED: Test button for local development
-                OutlinedButton(
-                    onClick = { 
-                        // Directly trigger success for testing
-                        onConfirm() 
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    border = null
-                ) {
-                    Text("Skip to Success (Debug Only)", style = MaterialTheme.typography.labelSmall)
-                }
-
-                Spacer(Modifier.height(8.dp))
-                
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Cancel")
-                }
-            }
-        }
-    )
 }
