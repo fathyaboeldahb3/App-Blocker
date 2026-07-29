@@ -10,20 +10,19 @@
 
 ## 📥 Download APK
 You can download the latest version of the app here:
-> [**Download AppBlocker.apk**]([https://github.com/fathyaboeldahb3/App-Blocker/releases/download/v2.0/app-debug.apk](https://github.com/fathyaboeldahb3/App-Blocker/releases/tag/v2.0))
-> [**Download AppBlocker.apk**]()
+> 📱 [**Download AppBlocker v2.0**](https://github.com/fathyaboeldahb3/App-Blocker/releases/tag/v2.0)
 > *(Note: You may need to allow "Install from Unknown Sources" on your device)*
 
 ---
 
 ## ✨ Key Features
 
-*   **🛡️ Commitment Mode**: Administrative controls (Delete/Toggle) disappear once a limit is active, ensuring you stay committed to your goals.
-*   **⏳ Focus Sessions**: Instantly block all distractions for 30, 60, or 120 minutes for deep work or study.
-*   **🔄 Accumulative vs. Daily Mode**: Choose between timers that reset every morning or carry-over budgets for long-term management.
-*   **📊 Precise Real-Time Tracking**: Powered by the `UsageStatsManager` API for high-accuracy usage monitoring.
-*   **🎨 Material 3 UI**: A sleek, modern interface built with Jetpack Compose, featuring dynamic progress bars and app icons.
-*   **🚀 Clean Onboarding**: A guided setup process to help users configure necessary permissions easily.
+* **🛡️ Commitment Mode**: Administrative controls (Delete/Toggle) disappear once a limit is active, ensuring you stay committed to your goals.
+* **⏳ Focus Sessions**: Instantly block all distractions for 30, 60, or 120 minutes for deep work or study.
+* **🔄 Accumulative vs. Daily Mode**: Choose between timers that reset every morning or carry-over budgets for long-term management.
+* **📊 Precise Real-Time Tracking**: Powered by the `UsageStatsManager` API for high-accuracy usage monitoring.
+* **🎨 Material 3 UI**: A sleek, modern interface built with Jetpack Compose, featuring dynamic progress bars and app icons.
+* **🚀 Clean Onboarding**: A guided setup process to help users configure necessary permissions easily.
 
 ---
 
@@ -57,4 +56,4 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 ---
 
-*Developed with ❤️ by [Fathy]*
+*Developed with ❤️ by [Fathy](https://github.com/fathyaboeldahb3)*
