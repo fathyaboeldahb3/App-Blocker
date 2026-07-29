@@ -29,9 +29,9 @@ You can download the latest version of the app here:
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fathyaboeldahb3/App-Blocker/main/docs/screenshots/home_screen.jpeg " width="32%" alt="Home Screen & Focus Mode" />
-  <img src="https://raw.githubusercontent.com/fathyaboeldahb3/App-Blocker/main/docs/screenshots/add_limit_dialog.jpeg" width="32%" alt="Add Limit Dialog" />
-  <img src="https://raw.githubusercontent.com/fathyaboeldahb3/App-Blocker/main/docs/screenshots/profile_screen.jpeg" width="32%" alt="Profile & Stats Screen" />
+  <img src="docs/screenshots/home_screen.jpeg" width="30%" alt="Home Screen" />
+  <img src="docs/screenshots/add_limit_dialog.jpeg" width="30%" alt="Add Limit" />
+  <img src="docs/screenshots/profile_screen.jpeg" width="30%" alt="Profile" />
 </p>
 
 ---
