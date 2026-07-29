@@ -10,7 +10,7 @@
 
 ## 📥 Download APK
 You can download the latest version of the app here:
-> 📱 [**Download AppBlocker v2.0**](https://github.com/fathyaboeldahb3/App-Blocker/releases/tag/v2.0)
+> [**Download AppBlocker v2.0 APK**](https://github.com/fathyaboeldahb3/App-Blocker/releases/download/v2.0/app-debug.apk)  
 > *(Note: You may need to allow "Install from Unknown Sources" on your device)*
 
 ---
@@ -26,6 +26,16 @@ You can download the latest version of the app here:
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fathyaboeldahb3/App-Blocker/main/docs/screenshots/home_screen.png" width="32%" alt="Home Screen & Focus Mode" />
+  <img src="https://raw.githubusercontent.com/fathyaboeldahb3/App-Blocker/main/docs/screenshots/add_limit_dialog.png" width="32%" alt="Add Limit Dialog" />
+  <img src="https://raw.githubusercontent.com/fathyaboeldahb3/App-Blocker/main/docs/screenshots/profile_screen.png" width="32%" alt="Profile & Stats Screen" />
+</p>
+
+---
+
 ## 🛠 Tech Stack
 
 - **Language:** [Kotlin](https://kotlinlang.org/)
@@ -34,13 +44,6 @@ You can download the latest version of the app here:
 - **Settings:** [DataStore Preferences](https://developer.android.com/topic/libraries/architecture/datastore)
 - **Image Loading:** [Coil](https://coil-kt.github.io/coil/)
 - **Background Tasks:** Coroutines & Flow
-
----
-
-## 📸 Screenshots
-| Home Screen | Add Limit | Focus Mode |
-| :---: | :---: | :---: |
-| *(Add Image)* | *(Add Image)* | *(Add Image)* |
 
 ---
 
